@@ -10,7 +10,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "test": "node --test tests/*.test.js && node scripts/check-theme-contrast.mjs",
+    "test": "node --test tests/*.test.js scripts/check-canonical-links.mjs && node scripts/check-theme-contrast.mjs",
     "preview": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy"
   },
