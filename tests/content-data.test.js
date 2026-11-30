@@ -160,3 +160,12 @@ test('nav links follow the page order and components read profile data', async (
   assert.match(hero, /profile\.json/);
   assert.match(about, /profile\.json/);
 });
+
+test('profile photo is a hosted image with alt text and dimensions', async () => {
+  const profile = await readJson('profile');
+  if (profile.photo === null || profile.photo === undefined) return;
+  assert.match(profile.photo.src, /^\/[A-Za-z0-9_.-]+\.(webp|avif|png|jpg)$/);
+  assert.ok(profile.photo.alt.trim().length > 10, 'photo needs real alt text');
+  assert.ok(Number.isInteger(profile.photo.width) && Number.isInteger(profile.photo.height));
+  await readFile(new URL(`../public${profile.photo.src}`, import.meta.url));
+});
