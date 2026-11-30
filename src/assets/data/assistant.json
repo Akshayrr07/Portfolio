@@ -1,0 +1,116 @@
+{
+  "label": "Guide",
+  "title": "Portfolio guide",
+  "placeholder": "Ask about projects, skills, resume...",
+  "inputLabel": "Ask the guide",
+  "greeting": "Hi, I'm a small guide for {profile.name}'s portfolio. I can point you to the right section. What are you looking for?",
+  "fallback": "I don't have an answer for that one. I can help with these topics:",
+  "mentionLead": "Here is what the portfolio says about that:",
+  "mentionSkill": "{item.name}: {item.description}",
+  "mentionProjects": "Used in: {projects[].title}.",
+  "mentionActions": [
+    { "each": "projects", "label": "{item.title}", "kind": "route", "target": "/projects/{item.id}" },
+    { "requires": "skills", "label": "Jump to skills", "kind": "section", "target": "skills" }
+  ],
+  "chips": [
+    { "label": "Show projects", "intent": "projects" },
+    { "label": "Experience", "intent": "experience" },
+    { "label": "Skills", "intent": "skills" },
+    { "label": "Resume", "intent": "resume" },
+    { "label": "Contact", "intent": "contact" },
+    { "label": "Is Akshay available?", "intent": "availability" }
+  ],
+  "intents": [
+    {
+      "id": "projects",
+      "keywords": ["project", "projects", "portfolio", "built", "build", "work samples", "demo", "github", "side project"],
+      "message": "There are {projects.length} projects: {projects[].title}. Pick one for the details.",
+      "actions": [
+        { "label": "Jump to projects", "kind": "section", "target": "projects" },
+        { "each": "projects", "label": "{item.title}", "kind": "route", "target": "/projects/{item.id}" }
+      ]
+    },
+    {
+      "id": "experience",
+      "keywords": ["experience", "work experience", "job", "career", "intern", "internship", "employer", "company", "role", "growmax", "worked", "history"],
+      "message": "Currently {experience[0].roles[0].title} at {experience[0].company} ({experience[0].roles[0].dateRange}). Earlier: {experience[1].roles[0].title} at {experience[1].company} ({experience[1].roles[0].dateRange}) and {experience[2].roles[0].title} at {experience[2].company} ({experience[2].roles[0].dateRange}).",
+      "actions": [
+        { "label": "Jump to experience", "kind": "section", "target": "experience" }
+      ]
+    },
+    {
+      "id": "skills",
+      "keywords": ["skill", "skills", "tech", "technology", "technologies", "stack", "tech stack", "language", "languages", "framework", "frameworks", "tools", "know", "proficient"],
+      "message": "Skills are grouped into {skills.groups.length} areas: {skills.groups[].name}.",
+      "actions": [
+        { "label": "Jump to skills", "kind": "section", "target": "skills" }
+      ]
+    },
+    {
+      "id": "resume",
+      "keywords": ["resume", "cv", "curriculum vitae", "download", "pdf"],
+      "message": "The resume is a PDF you can open or download.",
+      "actions": [
+        { "label": "Open resume (PDF)", "kind": "link", "target": "{social.resume}" }
+      ]
+    },
+    {
+      "id": "contact",
+      "keywords": ["contact", "email", "mail", "reach", "reach out", "linkedin", "message", "get in touch", "talk", "connect", "social", "github"],
+      "message": "{profile.contact.description}",
+      "actions": [
+        { "label": "Email", "kind": "link", "target": "{social.email}" },
+        { "label": "LinkedIn", "kind": "link", "target": "{social.linkedin}" },
+        { "label": "GitHub", "kind": "link", "target": "{social.github}" },
+        { "label": "Jump to contact", "kind": "section", "target": "contact" }
+      ]
+    },
+    {
+      "id": "availability",
+      "keywords": ["available", "availability", "hire", "hiring", "open to", "opportunity", "opportunities", "looking for", "freelance", "recruit"],
+      "message": "Status: {profile.availability}. {profile.contact.description}",
+      "actions": [
+        { "label": "Email", "kind": "link", "target": "{social.email}" },
+        { "label": "Jump to contact", "kind": "section", "target": "contact" }
+      ]
+    },
+    {
+      "id": "about",
+      "keywords": ["about", "who", "who is", "introduce", "background", "bio", "summary", "location", "where", "based"],
+      "message": "{profile.name}, {profile.headline}. {profile.tagline} Based in {profile.location}.",
+      "actions": [
+        { "label": "Jump to about", "kind": "section", "target": "about" }
+      ]
+    },
+    {
+      "id": "education",
+      "keywords": ["education", "degree", "college", "university", "study", "studied", "cgpa", "gpa", "school", "btech", "graduate"],
+      "message": "{education[0].degree} at {education[0].institution}, {education[0].dateRange}. {education[0].result}.",
+      "actions": [
+        { "label": "Jump to education", "kind": "section", "target": "achievements" }
+      ]
+    },
+    {
+      "id": "achievements",
+      "keywords": ["achievement", "achievements", "award", "awards", "hackathon", "hackathons", "paper", "publication", "leetcode", "competitive", "won", "winner"],
+      "message": "Highlights: {achievements[].title}.",
+      "actions": [
+        { "label": "Jump to achievements", "kind": "section", "target": "achievements" }
+      ]
+    },
+    {
+      "id": "certifications",
+      "keywords": ["certification", "certifications", "certificate", "certificates", "certified", "course", "courses", "bootcamp"],
+      "message": "Certifications: {certifications[].title}.",
+      "actions": [
+        { "label": "Jump to certifications", "kind": "section", "target": "achievements" }
+      ]
+    },
+    {
+      "id": "help",
+      "keywords": ["help", "hi", "hello", "hey", "menu", "options", "what can you do", "start"],
+      "message": "I can point you to these parts of the portfolio:",
+      "actions": []
+    }
+  ]
+}

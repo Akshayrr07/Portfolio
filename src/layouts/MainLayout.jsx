@@ -1,9 +1,23 @@
+import { lazy, Suspense, useEffect, useState } from 'react';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
+import ErrorBoundary from '../components/common/ErrorBoundary';
+
+// Loaded as its own chunk, after first paint, so it never weighs on the main bundle.
+const Assistant = lazy(() => import('../components/assistant/Assistant'));
 
 const MAIN_CONTENT_ID = 'main-content';
 
 const MainLayout = ({ children }) => {
+  const [showAssistant, setShowAssistant] = useState(false);
+
+  useEffect(() => {
+    const schedule = window.requestIdleCallback ?? ((callback) => window.setTimeout(callback, 1200));
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+    const handle = schedule(() => setShowAssistant(true), { timeout: 3000 });
+    return () => cancel(handle);
+  }, []);
+
   const handleSkipToContent = (event) => {
     event.preventDefault();
     document.getElementById(MAIN_CONTENT_ID)?.focus();
@@ -23,6 +37,13 @@ const MainLayout = ({ children }) => {
         {children}
       </main>
       <Footer />
+      {showAssistant && (
+        <ErrorBoundary fallback={null}>
+          <Suspense fallback={null}>
+            <Assistant />
+          </Suspense>
+        </ErrorBoundary>
+      )}
     </div>
   );
 };
