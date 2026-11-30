@@ -2,7 +2,7 @@
   "name": "Akshay RR",
   "headline": "Full-Stack Engineer",
   "title": "Associate Product Engineer Trainee, Growmax",
-  "availability": "Available for new opportunities",
+  "availability": "Available",
   "tagline": "I build multi-tenant B2B web applications and AI/ML systems, from TypeScript and Next.js frontends to NestJS, GraphQL and PostgreSQL backends.",
   "summary": [
     "Associate Product Engineer Trainee at Growmax, building admin console and inventory features for a multi-tenant B2B commerce platform with TypeScript, Next.js, NestJS, GraphQL and Prisma. My work includes tenant data isolation with PostgreSQL Row-Level Security, push and WhatsApp notifications, and MCP integrations that let Claude work with quotes and orders.",

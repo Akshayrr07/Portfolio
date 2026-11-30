@@ -58,6 +58,10 @@ test('social links are null or valid, mail is mailto, resume is a hosted file', 
     assert.ok(isUrlOrNull(social[field]), `social.${field} must be null or a valid URL`);
   }
   assert.ok(social.resume === null || /^\/[A-Za-z0-9_.-]+\.pdf$/.test(social.resume));
+  if (social.resumeThumbnail) {
+    assert.match(social.resumeThumbnail, /^\/[A-Za-z0-9_.-]+\.(png|webp|jpg)$/);
+    await readFile(new URL(`../public${social.resumeThumbnail}`, import.meta.url));
+  }
   if (social.resume) {
     await readFile(new URL(`../public${social.resume}`, import.meta.url));
   }

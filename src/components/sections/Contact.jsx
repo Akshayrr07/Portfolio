@@ -61,6 +61,31 @@ const Contact = () => {
             )}
           </div>
           
+          {/* Resume preview */}
+          {socialData.resume && socialData.resumeThumbnail && (
+            <a
+              href={socialData.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-5 text-left rounded-2xl border border-neutral-200/80 dark:border-white/10 p-4 pr-6 hover:border-accent/50 transition-colors relative z-10 outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              <img
+                src={socialData.resumeThumbnail}
+                alt="First page of Akshay RR's resume"
+                width="497"
+                height="702"
+                loading="lazy"
+                className="w-20 h-auto rounded-md border border-neutral-200 dark:border-white/10 shadow-sm"
+              />
+              <span className="flex flex-col gap-1">
+                <span className="text-base font-semibold text-neutral-900 dark:text-white group-hover:text-accent-text transition-colors">
+                  Resume
+                </span>
+                <span className="text-sm text-neutral-600 dark:text-neutral-400">PDF, opens in a new tab</span>
+              </span>
+            </a>
+          )}
+
           {/* 3. Social Links Row (with Increased Internal Padding) */}
           {(socialData.github || socialData.linkedin || socialData.leetcode || socialData.resume || socialData.email) && (
             <div className="w-full pt-10 sm:pt-12 pb-6 sm:pb-8 border-t border-neutral-200/50 dark:border-neutral-800/60 flex flex-col items-center gap-6 sm:gap-7 relative z-10">
