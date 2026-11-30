@@ -57,5 +57,11 @@
     "heading": "Let's Build Something",
     "headingAccent": "Amazing",
     "description": "Open to full-stack, AI engineering or product roles, on-site, hybrid or remote. Email or LinkedIn is the quickest way to reach me."
+  },
+  "photo": {
+    "src": "/akshay-rr.webp",
+    "alt": "Portrait of Akshay RR in a dark blazer and glasses",
+    "width": 720,
+    "height": 1407
   }
 }
