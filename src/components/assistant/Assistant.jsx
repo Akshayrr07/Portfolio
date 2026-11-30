@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useReducer, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Send as SendIcon, X as XIcon } from 'lucide-react';
@@ -20,9 +20,9 @@ const chipClass =
   'inline-flex min-h-11 items-center rounded-pill border border-border-strong bg-surface px-4 py-2 text-sm font-semibold text-text outline-none transition-colors duration-[var(--duration-fast)] hover:border-text focus-visible:ring-2 focus-visible:ring-ring';
 
 const Chips = ({ chips, onChoose, label }) => (
-  <ul aria-label={label} className="flex flex-wrap gap-2">
+  <ul aria-label={label} className="flex flex-wrap gap-2 [@media(max-height:480px)]:flex-nowrap [@media(max-height:480px)]:overflow-x-auto">
     {chips.map((chip) => (
-      <li key={chip.intent}>
+      <li key={chip.intent} className="[@media(max-height:480px)]:shrink-0">
         <button type="button" className={chipClass} onClick={() => onChoose(chip)}>
           {chip.label}
         </button>
@@ -55,6 +55,19 @@ const Assistant = () => {
     pathname,
     reactions: assistant.reactions,
   });
+  // Decorative bubble: hide it rather than let it cover content marked data-bubble-avoid.
+  const bubbleRef = useRef(null);
+  useLayoutEffect(() => {
+    const el = bubbleRef.current;
+    if (!el) return;
+    el.style.visibility = '';
+    const box = el.getBoundingClientRect();
+    const collides = [...document.querySelectorAll('[data-bubble-avoid]')].some((node) => {
+      const r = node.getBoundingClientRect();
+      return box.left < r.right && box.right > r.left && box.top < r.bottom && box.bottom > r.top;
+    });
+    if (collides) el.style.visibility = 'hidden';
+  }, [bubble, open]);
   const handleExit = useCallback(() => {
     dispatchMood({ type: EVENTS.EXIT });
     showBubble(assistant.reactions.bye);
@@ -128,10 +141,11 @@ const Assistant = () => {
     <>
       <div
         data-assistant
-        className="group fixed bottom-4 right-4 z-40 flex items-center gap-1 print:hidden sm:bottom-6 sm:right-6"
+        className="group fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-40 flex items-center gap-1 print:hidden sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))] sm:right-[max(1.5rem,env(safe-area-inset-right))]"
       >
         {!open && bubble && (
           <p
+            ref={bubbleRef}
             aria-hidden="true"
             className="agent-bubble pointer-events-none absolute bottom-full right-0 mb-2 max-w-[14rem] rounded-card border border-border-strong bg-surface px-3 py-1.5 text-sm font-semibold text-text shadow-lg"
           >
@@ -142,7 +156,7 @@ const Assistant = () => {
           compact
           on={soundOn}
           onToggle={toggleSound}
-          className="opacity-0 transition-opacity focus-visible:opacity-100 group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100"
+          className="opacity-0 transition-opacity focus-visible:opacity-100 group-focus-within:opacity-100 group-hover:opacity-100 [@media(pointer:coarse)]:hidden"
         />
         <button
           ref={launcherRef}
@@ -179,7 +193,7 @@ const Assistant = () => {
               aria-labelledby={titleId}
               tabIndex={-1}
               onKeyDown={handleKeyDown}
-              className="fixed inset-x-0 bottom-0 z-[56] flex h-[min(85dvh,640px)] flex-col rounded-t-card border border-border bg-surface text-text shadow-2xl outline-none print:hidden sm:inset-x-auto sm:bottom-28 sm:right-6 sm:h-[min(600px,calc(100dvh-9rem))] sm:w-[380px] sm:rounded-card"
+              className="fixed inset-x-0 bottom-0 z-[56] flex h-[min(85dvh,640px)] min-h-0 flex-col rounded-t-card border border-border bg-surface text-text shadow-2xl outline-none print:hidden sm:inset-x-auto sm:bottom-28 sm:right-6 sm:h-[min(600px,calc(100dvh-9rem))] sm:w-[380px] sm:rounded-card [@media(max-height:480px)]:inset-x-auto [@media(max-height:480px)]:bottom-2 [@media(max-height:480px)]:right-[max(0.5rem,env(safe-area-inset-right))] [@media(max-height:480px)]:h-[calc(100dvh-1rem)] [@media(max-height:480px)]:w-[min(380px,calc(100vw-1rem))] [@media(max-height:480px)]:rounded-card"
             >
               <div className="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
                 <h2 id={titleId} className="flex items-center gap-2 text-base font-bold">
@@ -212,7 +226,7 @@ const Assistant = () => {
                 </ol>
               </div>
 
-              <div className="flex flex-col gap-3 border-t border-border px-4 py-3">
+              <div className="flex max-h-[45%] shrink-0 flex-col gap-3 overflow-y-auto border-t border-border px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
                 <Chips chips={chips} onChoose={choose} label="Suggested topics" />
                 <form onSubmit={handleSubmit} className="flex gap-2">
                   <label htmlFor={`${panelId}-input`} className="sr-only">

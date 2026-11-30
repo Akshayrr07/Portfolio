@@ -25,7 +25,7 @@ class ErrorBoundary extends Component {
       <section
         role="alert"
         aria-labelledby="error-boundary-title"
-        className="container mx-auto flex min-h-screen flex-col items-center justify-center px-4 py-32 text-center"
+        className="container mx-auto flex min-h-svh flex-col items-center justify-center px-4 py-32 text-center"
       >
         <p className="font-mono text-meta tracking-[0.2em] text-accent-text">Error</p>
         <h1

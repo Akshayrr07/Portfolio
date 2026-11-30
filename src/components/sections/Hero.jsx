@@ -36,7 +36,7 @@ const Hero = ({ profile = DEFAULT_PROFILE }) => {
   const motionProps = reduceMotion ? {} : { initial: 'hidden', animate: 'visible' };
 
   return (
-    <section className="w-full min-h-screen flex flex-col justify-center items-center px-[var(--space-gutter)] pt-28 sm:pt-32 pb-12 lg:pb-16">
+    <section className="w-full min-h-svh lg:min-h-[min(100svh,56rem)] flex flex-col justify-center items-center px-[var(--space-gutter)] pt-28 sm:pt-32 pb-12 lg:pb-16">
       <div className="max-w-[1480px] w-full mx-auto">
         <div className="grid lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-16 items-center w-full">
           <motion.div
@@ -133,6 +133,7 @@ const Hero = ({ profile = DEFAULT_PROFILE }) => {
 
         {stats.length > 0 && (
           <motion.dl
+            data-bubble-avoid
             variants={fadeInUp}
             {...motionProps}
             className="mt-12 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 border-t border-l border-border"

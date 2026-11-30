@@ -24,7 +24,7 @@ const MainLayout = ({ children }) => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between">
+    <div className="min-h-svh flex flex-col justify-between">
       <a
         href={`#${MAIN_CONTENT_ID}`}
         onClick={handleSkipToContent}
