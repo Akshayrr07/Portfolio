@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { FaGithub as GithubIcon } from 'react-icons/fa6';
 import { Link } from 'react-router-dom';
 import { fadeInUp } from '../../animations/variants.jsx';
+import { isLink, normalizeHighlight } from './projectFields';
 
 // Project card (metrics-first, with a metadata strip).
 //
@@ -12,14 +13,6 @@ import { fadeInUp } from '../../animations/variants.jsx';
 // Every optional field is hidden when absent; nothing is invented. Metrics are
 // only shown when the data supplies them: highlights as { value, label } objects,
 // or an outcome that is not flagged unverified.
-
-const isLink = (value) => typeof value === 'string' && value.trim() !== '' && value !== '#';
-
-const normalizeHighlight = (item) => {
-  if (typeof item === 'string') return item.trim() ? { label: item } : null;
-  if (item && (item.label || item.value)) return item;
-  return null;
-};
 
 const ProjectCard = ({ project, index }) => {
   const stack = project.stack ?? project.techStack ?? [];
