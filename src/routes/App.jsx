@@ -5,6 +5,8 @@ import { ThemeProvider } from '../hooks/useTheme.jsx';
 import MainLayout from '../layouts/MainLayout';
 import Home from '../pages/Home';
 import NotFound from '../pages/NotFound';
+import ErrorBoundary from '../components/common/ErrorBoundary';
+import PageLoader from '../components/common/PageLoader';
 
 const ProjectDetail = lazy(() => import('../pages/ProjectDetail'));
 
@@ -14,13 +16,15 @@ function App() {
       <BrowserRouter>
         <ThemeProvider>
           <MainLayout>
-            <Suspense fallback={<div className="container mx-auto px-4 py-20" role="status">Loading project…</div>}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/projects/:id" element={<ProjectDetail />} />
-                <Route path="*" element={<NotFound />} />
-              </Routes>
-            </Suspense>
+            <ErrorBoundary>
+              <Suspense fallback={<PageLoader label="Loading project" />}>
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/projects/:id" element={<ProjectDetail />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
+            </ErrorBoundary>
           </MainLayout>
         </ThemeProvider>
       </BrowserRouter>
