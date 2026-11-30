@@ -94,6 +94,10 @@ test('external links open safely while mailto links stay in context', async () =
   }
 
   assert.doesNotMatch(hero, /href="mailto:[^"]+"[^>]*target="_blank"/);
-  assert.match(projectDetail, /\{project\.links\?\.github && \(/);
-  assert.match(projectDetail, /\{project\.links\?\.demo && \(/);
+  // Links are resolved through isLink (null, empty and '#' are hidden), then gated.
+  assert.match(projectDetail, /project\.links\?\.github/);
+  assert.match(projectDetail, /project\.links\?\.demo/);
+  assert.match(projectDetail, /\{github && \(/);
+  assert.match(projectDetail, /\{demo && \(/);
+  assert.match(projectDetail, /rel="noopener noreferrer"/);
 });
