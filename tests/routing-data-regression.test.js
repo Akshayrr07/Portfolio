@@ -61,14 +61,14 @@ test('project data provides unique route-safe ids and supported link values', as
       `project id must be a single URL path segment: ${project.id}`,
     );
     assert.equal(
-      isRenderableExternalLink(project.github),
+      isRenderableExternalLink(project.links?.github),
       true,
-      `project github must be a valid URL, null, or the explicit '#' sentinel: ${project.id}`,
+      `project links.github must be a valid URL, null, or the explicit '#' sentinel: ${project.id}`,
     );
     assert.equal(
-      isRenderableExternalLink(project.liveDemo),
+      isRenderableExternalLink(project.links?.demo),
       true,
-      `project liveDemo must be a valid URL, null, or the explicit '#' sentinel: ${project.id}`,
+      `project links.demo must be a valid URL, null, or the explicit '#' sentinel: ${project.id}`,
     );
   }
 });
@@ -79,11 +79,14 @@ test('social data matches the links consumed by the contact UI', async () => {
     readSource('../src/components/sections/Contact.jsx'),
   ]);
 
-  assert.deepEqual(sorted(Object.keys(socialData)), ['email', 'github', 'linkedin', 'portfolio', 'twitter']);
+  assert.deepEqual(
+    sorted(Object.keys(socialData)),
+    ['email', 'github', 'leetcode', 'linkedin', 'resume', 'website'],
+  );
   assert.ok(
     socialData.email === null || /^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/.test(socialData.email),
   );
-  for (const field of ['github', 'linkedin', 'portfolio', 'twitter']) {
+  for (const field of ['github', 'leetcode', 'linkedin', 'website']) {
     assert.equal(
       isRenderableExternalLink(socialData[field]),
       true,
@@ -91,7 +94,7 @@ test('social data matches the links consumed by the contact UI', async () => {
     );
   }
 
-  for (const field of ['email', 'github', 'linkedin']) {
+  for (const field of ['email', 'github', 'leetcode', 'linkedin', 'resume']) {
     assert.match(
       contactSource,
       new RegExp(`socialData\\.${field}\\b`),

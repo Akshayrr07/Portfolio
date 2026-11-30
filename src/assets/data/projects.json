@@ -1,35 +1,51 @@
 [
   {
-    "id": "ai-road-extraction",
-    "title": "AI Road Extraction System",
-    "description": "Deep learning based satellite image segmentation system for automated road extraction and GIS analysis.",
-    "category": "AI/ML",
-    "status": "Live",
-    "techStack": ["Python", "TensorFlow", "OpenCV", "Deep Learning"],
-    "github": null,
-    "liveDemo": null,
-    "image": null
-  },
-  {
     "id": "pneumonia-detection",
-    "title": "Pneumonia Detection using CNN",
-    "description": "Real-time AI-powered pneumonia detection system using CNN-based medical image classification.",
+    "title": "Pneumonia Detection with Grad-CAM",
+    "description": "Two-stage chest X-ray classifier that separates normal from pneumonia, then bacterial from viral, with Grad-CAM heatmaps of the lung regions behind each prediction.",
     "category": "AI/ML",
     "status": "Completed",
-    "techStack": ["Python", "Keras", "CNN", "Medical Imaging"],
-    "github": "https://github.com/Akshayrr07/pneumonia-detection",
-    "liveDemo": null,
+    "role": null,
+    "period": null,
+    "highlights": [
+      "Built a two-stage chest X-ray classifier: 93%+ accuracy on normal vs. pneumonia, then a second stage for bacterial vs. viral.",
+      "Deduplicated the data to 5,891 unique images with SHA256 and used a 70/15/15 split with leakage checks.",
+      "Served PyTorch models from a Dockerized FastAPI backend with OpenCV preprocessing; the Next.js frontend shows Grad-CAM heatmaps of the lung regions behind each prediction."
+    ],
+    "stack": ["PyTorch", "FastAPI", "Next.js", "Docker"],
+    "links": {
+      "github": "https://github.com/Akshayrr07/pneumonia-detection",
+      "demo": null
+    },
+    "featured": true,
+    "outcome": {
+      "text": "93%+ accuracy on normal vs. pneumonia classification",
+      "verified": true
+    },
     "image": null
   },
   {
-    "id": "portfolio-platform",
-    "title": "Developer Portfolio Platform",
-    "description": "Modern responsive portfolio platform with animated UI components, light/dark themes, and cloud deployment.",
-    "category": "Full Stack",
-    "status": "Featured",
-    "techStack": ["React", "Vite", "TailwindCSS", "Framer Motion"],
-    "github": "https://github.com/Akshayrr07/Portfolio",
-    "liveDemo": null,
+    "id": "road-extraction",
+    "title": "Road Extraction from Satellite Images",
+    "description": "U-Net with a ResNet34 encoder that segments roads from satellite images, served through a Flask API with a React frontend.",
+    "category": "AI/ML",
+    "status": "Completed",
+    "role": null,
+    "period": null,
+    "highlights": [
+      "Trained a U-Net with a ResNet34 encoder on BCE + Dice loss to segment roads from satellite images.",
+      "Deployed a Flask + Gunicorn POST /predict API on Render that accepts PNG, JPG, and TIFF, with a React frontend on Vercel."
+    ],
+    "stack": ["PyTorch", "Flask", "React", "Vite"],
+    "links": {
+      "github": "https://github.com/Akshayrr07/Road_extraction",
+      "demo": null
+    },
+    "featured": true,
+    "outcome": {
+      "text": "Smart India Hackathon finalist",
+      "verified": true
+    },
     "image": null
   },
   {
@@ -37,21 +53,17 @@
     "title": "School Timetable Management System",
     "description": "Intelligent automated timetable scheduling system built for educational institutions with resource conflict resolution.",
     "category": "Full Stack",
-    "status": "Completed",
-    "techStack": ["React", "Node.js", "MongoDB", "Express"],
-    "github": null,
-    "liveDemo": null,
-    "image": null
-  },
-  {
-    "id": "docker-cicd",
-    "title": "Docker CI/CD Deployment Pipeline",
-    "description": "Production-ready automated deployment pipeline with containerization, Kubernetes orchestration, and cloud infrastructure.",
-    "category": "Deployment",
-    "status": "In Progress",
-    "techStack": ["Docker", "AWS", "CI/CD", "Kubernetes"],
-    "github": null,
-    "liveDemo": null,
+    "status": null,
+    "role": null,
+    "period": null,
+    "highlights": [],
+    "stack": ["React", "Node.js", "MongoDB", "Express"],
+    "links": {
+      "github": null,
+      "demo": null
+    },
+    "featured": false,
+    "outcome": null,
     "image": null
   }
 ]

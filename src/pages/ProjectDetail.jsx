@@ -65,13 +65,32 @@ const ProjectDetail = () => {
         
         <h1 className="text-5xl font-display font-bold mb-4 text-neutral-900 dark:text-white">{project.title}</h1>
         <p className="text-xl text-neutral-500 dark:text-neutral-400 mb-4">{project.category}</p>
+        {(project.role || project.period) && (
+          <p className="text-sm font-semibold text-neutral-500 dark:text-neutral-400 mb-4">
+            {[project.role, project.period].filter(Boolean).join(' · ')}
+          </p>
+        )}
         <p className="text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">{project.description}</p>
+        {project.outcome?.text && (
+          <p className="mt-4 text-base font-semibold text-accent-text">{project.outcome.text}</p>
+        )}
       </motion.div>
+
+      {project.highlights?.length > 0 && (
+        <motion.div variants={fadeInUp} className="mb-12">
+          <h2 className="text-3xl font-bold mb-6 text-neutral-900 dark:text-white">Highlights</h2>
+          <ul className="list-disc pl-6 space-y-3 text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">
+            {project.highlights.map((point, index) => (
+              <li key={index}>{point}</li>
+            ))}
+          </ul>
+        </motion.div>
+      )}
 
       <motion.div variants={fadeInUp} className="mb-12">
         <h2 className="text-3xl font-bold mb-6 text-neutral-900 dark:text-white">Tech Stack</h2>
         <div className="flex flex-wrap gap-3">
-          {project.techStack.map((tech, index) => (
+          {project.stack.map((tech, index) => (
             <span key={index} className="px-4 py-2 bg-accent/10 dark:bg-accent/20 text-accent-text rounded-full text-sm font-semibold">
               {tech}
             </span>
@@ -80,9 +99,9 @@ const ProjectDetail = () => {
       </motion.div>
 
       <motion.div variants={fadeInUp} className="flex flex-wrap gap-6">
-        {project.github && (
+        {project.links?.github && (
           <a
-            href={project.github}
+            href={project.links.github}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 px-6 py-3 bg-accent text-neutral-950 rounded-xl font-semibold hover:bg-accent/90 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-accent"
@@ -91,9 +110,9 @@ const ProjectDetail = () => {
             View on GitHub
           </a>
         )}
-        {project.liveDemo && (
+        {project.links?.demo && (
           <a
-            href={project.liveDemo}
+            href={project.links.demo}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 px-6 py-3 bg-neutral-100 dark:bg-white/10 hover:bg-neutral-200 dark:hover:bg-white/20 border border-neutral-200 dark:border-white/10 text-neutral-900 dark:text-white rounded-xl font-semibold transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-accent"

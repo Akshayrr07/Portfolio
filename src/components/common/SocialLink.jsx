@@ -1,11 +1,14 @@
 import { motion } from 'framer-motion';
-import { Mail as MailIcon, ExternalLink as ExternalLinkIcon } from 'lucide-react';
+import { Mail as MailIcon, ExternalLink as ExternalLinkIcon, FileText as ResumeIcon } from 'lucide-react';
 import { FaGithub as GithubIcon, FaLinkedinIn as LinkedinIcon } from 'react-icons/fa6';
+import { SiLeetcode as LeetcodeIcon } from 'react-icons/si';
 
 const SocialLink = ({ platform, href, label }) => {
   const icons = {
     github: GithubIcon,
     linkedin: LinkedinIcon,
+    leetcode: LeetcodeIcon,
+    resume: ResumeIcon,
     email: MailIcon,
     external: ExternalLinkIcon,
   };

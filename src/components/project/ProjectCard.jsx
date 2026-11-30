@@ -34,8 +34,8 @@ const getStatusBadgeStyle = (status) => {
 
 
 const ProjectCard = ({ project }) => {
-  const extraTechCount = project.techStack ? (project.techStack.length > 3 ? project.techStack.length - 3 : 0) : 0;
-  const hasGithub = Boolean(project.github);
+  const extraTechCount = project.stack ? (project.stack.length > 3 ? project.stack.length - 3 : 0) : 0;
+  const hasGithub = Boolean(project.links?.github);
 
   return (
     <motion.div
@@ -105,12 +105,18 @@ const ProjectCard = ({ project }) => {
           {project.description}
         </p>
 
+        {project.outcome?.text && (
+          <p className="text-xs sm:text-sm font-semibold text-accent-text" style={{ marginBottom: '20px' }}>
+            {project.outcome.text}
+          </p>
+        )}
+
         {/* 4. Tech Stack Chips Container - Explicit 28px bottom margin */}
         <div 
           className="flex flex-wrap gap-2.5 min-h-[32px] items-center"
           style={{ marginBottom: '28px' }}
         >
-          {project.techStack?.slice(0, 3).map((tech, index) => (
+          {project.stack?.slice(0, 3).map((tech, index) => (
             <span
               key={index}
               className="bg-neutral-100 dark:bg-neutral-800/90 text-neutral-700 dark:text-neutral-300 font-semibold rounded-xl text-xs border border-neutral-200/80 dark:border-white/10 hover:bg-accent/10 hover:text-accent-text hover:border-accent/40 transition-all duration-200"
@@ -148,7 +154,7 @@ const ProjectCard = ({ project }) => {
         {/* Secondary GitHub button */}
         {hasGithub && (
           <a
-            href={project.github}
+            href={project.links.github}
             target="_blank"
             rel="noopener noreferrer"
             className="flex-1 min-w-[100px] sm:min-w-[115px] h-11 rounded-xl bg-white/80 dark:bg-white/5 text-neutral-800 dark:text-neutral-200 font-semibold text-xs sm:text-sm border border-neutral-300/80 dark:border-white/15 hover:border-accent/60 dark:hover:border-accent/60 hover:bg-neutral-100 dark:hover:bg-white/15 hover:text-neutral-900 dark:hover:text-white backdrop-blur-md shadow-sm hover:shadow-md hover:shadow-accent/10 hover:-translate-y-[2px] inline-flex items-center justify-center gap-2 transition-all duration-300 group/git whitespace-nowrap"

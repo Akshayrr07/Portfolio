@@ -10,22 +10,16 @@ import data from '../../assets/data/certifications.json';
 import {
   Award,
   BadgeCheck,
-  Code2,
-  Trophy,
-  Medal,
-  Flag
+  Code2
 } from 'lucide-react';
 
 const iconMap = {
   Award,
   BadgeCheck,
-  Code2,
-  Trophy,
-  Medal,
-  Flag
+  Code2
 };
 
-const AchievementsAndCertifications = () => {
+const Certifications = () => {
   return (
     <section className="w-full min-h-screen flex flex-col justify-start items-center px-4 sm:px-8 lg:px-12 pt-36 sm:pt-44 lg:pt-48 pb-24 sm:pb-32 relative overflow-hidden">
       {/* Background Lighting Spotlights */}
@@ -48,12 +42,11 @@ const AchievementsAndCertifications = () => {
           style={{ marginBottom: '64px' }}
         >
           <h2 className="font-sans font-extrabold text-4xl sm:text-5xl lg:text-[54px] tracking-tight text-neutral-900 dark:text-white leading-tight">
-            Achievements & Certifications
+            Certifications
           </h2>
 
           <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal max-w-xl">
-            Certifications, technical accomplishments, and competitive achievements
-            reflecting continuous learning, leadership, and problem-solving expertise.
+            Courses and certificates completed alongside my degree.
           </p>
         </motion.div>
 
@@ -118,7 +111,7 @@ const AchievementsAndCertifications = () => {
 
                   {/* Issuer */}
                   <p className="text-xs sm:text-sm font-bold text-accent-text uppercase tracking-wider">
-                    {item.issuer}
+                    {item.issuer}{item.year ? ` · ${item.year}` : ''}
                   </p>
 
                   {/* Description */}
@@ -136,4 +129,4 @@ const AchievementsAndCertifications = () => {
   );
 };
 
-export default AchievementsAndCertifications;
+export default Certifications;

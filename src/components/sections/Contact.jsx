@@ -3,7 +3,7 @@ import { fadeInUp } from '../../animations/variants.jsx';
 import Button from '../common/Button';
 import SocialLink from '../common/SocialLink';
 import socialData from '../../assets/data/social.json';
-import { Zap } from 'lucide-react';
+import profile from '../../assets/data/profile.json';
 
 const Contact = () => {
   return (
@@ -33,12 +33,13 @@ const Contact = () => {
           <div className="flex flex-col items-center gap-5 sm:gap-6 w-full max-w-3xl px-2 sm:px-6 pt-4 sm:pt-6 relative z-10">
             {/* Title */}
             <h2 className="font-sans font-extrabold text-3xl sm:text-4xl lg:text-[46px] tracking-tight text-neutral-900 dark:text-white leading-[1.15]">
-              Let's Build Something <span className="text-accent-text">Amazing</span>
+              {profile.contact.heading}{' '}
+              <span className="text-accent-text">{profile.contact.headingAccent}</span>
             </h2>
             
             {/* Subtitle Description */}
             <p className="text-base sm:text-lg lg:text-xl text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal max-w-2xl">
-              I'm always excited to collaborate on innovative web applications, AI projects, or full-time engineering roles. Let's start a conversation!
+              {profile.contact.description}
             </p>
           </div>
           
@@ -58,18 +59,10 @@ const Contact = () => {
                 )}
               </div>
             )}
-
-            {/* Trust Indicator */}
-            {socialData.email && (
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-medium text-neutral-500 dark:text-neutral-400 pt-2">
-                <Zap className="w-4 h-4 text-accent fill-accent/20 animate-pulse" />
-                <span>Usually replies within 24 hours</span>
-              </div>
-            )}
           </div>
           
           {/* 3. Social Links Row (with Increased Internal Padding) */}
-          {(socialData.github || socialData.linkedin || socialData.email) && (
+          {(socialData.github || socialData.linkedin || socialData.leetcode || socialData.resume || socialData.email) && (
             <div className="w-full pt-10 sm:pt-12 pb-6 sm:pb-8 border-t border-neutral-200/50 dark:border-neutral-800/60 flex flex-col items-center gap-6 sm:gap-7 relative z-10">
               <p className="text-xs font-bold tracking-widest text-neutral-400 dark:text-neutral-500 uppercase">
                 Or connect via social platforms
@@ -77,6 +70,8 @@ const Contact = () => {
               <div className="flex flex-wrap justify-center items-center gap-5 sm:gap-7">
                 {socialData.github && <SocialLink platform="github" href={socialData.github} label="GitHub" />}
                 {socialData.linkedin && <SocialLink platform="linkedin" href={socialData.linkedin} label="LinkedIn" />}
+                {socialData.leetcode && <SocialLink platform="leetcode" href={socialData.leetcode} label="LeetCode" />}
+                {socialData.resume && <SocialLink platform="resume" href={socialData.resume} label="Resume" />}
                 {socialData.email && <SocialLink platform="email" href={socialData.email} label="Email" />}
               </div>
             </div>

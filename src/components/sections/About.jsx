@@ -1,15 +1,12 @@
 import { motion } from 'framer-motion';
-import { Code2, Cpu, Layers, Zap, Rocket } from 'lucide-react';
+import { Code2, Cpu, Layers, Zap, Trophy } from 'lucide-react';
 import { fadeInUp, staggerContainer } from '../../animations/variants.jsx';
+import profile from '../../assets/data/profile.json';
+
+const highlightIconMap = { Code2, Cpu, Layers, Zap, Trophy };
 
 const About = () => {
-  const highlights = [
-    { icon: Code2, label: 'Responsive UI Design' },
-    { icon: Cpu, label: 'React & Node.js' },
-    { icon: Layers, label: 'AI/ML Integration' },
-    { icon: Zap, label: 'REST APIs & Deployment' },
-    { icon: Rocket, label: 'Performance Optimization' },
-  ];
+  const highlights = profile.highlights.map((item) => ({ ...item, icon: highlightIconMap[item.icon] || Code2 }));
 
   return (
     <section className="w-full min-h-screen flex flex-col justify-between items-center px-4 sm:px-8 lg:px-12 pt-28 sm:pt-36 pb-12 lg:pb-20 relative overflow-hidden">
@@ -40,17 +37,11 @@ const About = () => {
             </h2>
 
             <div className="space-y-6 sm:space-y-7 w-full max-w-2xl">
-              <p className="text-base sm:text-lg lg:text-[18px] text-neutral-700 dark:text-neutral-300 leading-[1.85]">
-                Passionate Full Stack Developer focused on building scalable,
-                responsive, and production-ready applications. Skilled in frontend,
-                backend, and AI-powered systems with strong attention to UI/UX and
-                system performance.
-              </p>
-              <p className="text-base sm:text-lg lg:text-[18px] text-neutral-700 dark:text-neutral-300 leading-[1.85]">
-                I specialize in creating modern web experiences using React,
-                Node.js, and cutting-edge AI/ML technologies. My goal is to build
-                applications that not only look great but also perform exceptionally.
-              </p>
+              {profile.summary.map((paragraph, index) => (
+                <p key={index} className="text-base sm:text-lg lg:text-[18px] text-neutral-700 dark:text-neutral-300 leading-[1.85]">
+                  {paragraph}
+                </p>
+              ))}
             </div>
           </motion.div>
 

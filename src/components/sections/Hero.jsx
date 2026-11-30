@@ -1,8 +1,12 @@
 import { motion } from 'framer-motion';
 import Button from '../common/Button';
-import { Mail, Code2, Briefcase, GraduationCap, Star } from 'lucide-react';
+import { Mail, Code2, Flag, Trophy, GraduationCap } from 'lucide-react';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
 import socialData from '../../assets/data/social.json';
+import profile from '../../assets/data/profile.json';
+
+const statIconMap = { Code2, Flag, Trophy, GraduationCap };
+const [firstName, ...restName] = profile.name.toUpperCase().split(' ');
 
 // Precise Stylized RR Emblem Logo
 const RREmblemLogo = () => (
@@ -30,28 +34,7 @@ const Hero = () => {
   const socialSquareClasses =
     'w-10 h-10 rounded-xl bg-white/80 dark:bg-[#141414] border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-accent-text dark:hover:text-white hover:border-accent/60 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-all duration-200 transform hover:scale-105 flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-accent shadow-sm dark:shadow-md hover:shadow-[0_0_14px_rgba(37,211,102,0.35)] p-2.5';
 
-  const stats = [
-    {
-      icon: Code2,
-      value: '2+',
-      label: 'Years Learning',
-    },
-    {
-      icon: Briefcase,
-      value: '10+',
-      label: 'Projects Completed',
-    },
-    {
-      icon: GraduationCap,
-      value: '5+',
-      label: 'Certifications',
-    },
-    {
-      icon: Star,
-      value: 'Passionate',
-      label: 'Problem Solver',
-    },
-  ];
+  const stats = profile.stats.map((stat) => ({ ...stat, icon: statIconMap[stat.icon] || Code2 }));
 
   return (
     <section className="w-full min-h-screen flex flex-col justify-between items-center px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-12 lg:pb-24 relative overflow-hidden">
@@ -74,27 +57,29 @@ const Hero = () => {
             className="flex flex-col items-center lg:items-start text-center lg:text-left gap-6 sm:gap-8 lg:gap-9"
           >
             {/* 1. Minimal Focal Badge */}
+            {profile.availability && (
             <div 
               className="inline-flex items-center gap-2.5 rounded-full bg-accent/10 dark:bg-accent/15 border border-accent/25 text-accent-text text-[12px] sm:text-[13px] font-semibold tracking-wide"
               style={{ paddingLeft: '20px', paddingRight: '20px', paddingTop: '10px', paddingBottom: '10px' }}
             >
               <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-              <span>Available for new opportunities</span>
+              <span>{profile.availability}</span>
             </div>
+            )}
 
             {/* 2. Name Heading */}
             <h1 className="font-sans font-extrabold text-4xl sm:text-6xl lg:text-[70px] xl:text-[76px] tracking-tight text-neutral-900 dark:text-white leading-[1.05]">
-              AKSHAY <span className="text-accent-text">RR</span>
+              {firstName} <span className="text-accent-text">{restName.join(' ')}</span>
             </h1>
 
             {/* 3. Subtitle */}
             <p className="text-[13px] sm:text-[14px] font-bold tracking-[3.5px] text-accent-text uppercase">
-              Full-Stack Engineer
+              {profile.headline}
             </p>
 
             {/* 4. Description */}
             <p className="text-base sm:text-[17px] text-neutral-600 dark:text-[#b5b5b5] max-w-[540px] leading-[1.85]">
-              I build fast, scalable web applications using React, Node.js, and modern cloud technologies—transforming ideas into polished digital experiences.
+              {profile.tagline}
             </p>
 
             {/* 5. CTA Buttons */}

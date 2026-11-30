@@ -28,7 +28,7 @@ const Experience = () => {
             Experience
           </h2>
           <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal max-w-xl">
-            My professional journey, engineering internships, and key accomplishments.
+            Roles and internships, grouped by company.
           </p>
         </motion.div>
 
@@ -44,83 +44,84 @@ const Experience = () => {
           {/* Continuous Vertical Timeline Line */}
           <div className="absolute left-[9px] sm:left-[21px] lg:left-[27px] top-6 bottom-6 w-0.5 bg-gradient-to-b from-accent via-accent/40 to-accent/10 rounded-full" />
 
-          {experienceData.map((exp) => (
+          {experienceData.map((company) => (
             <motion.div
-              key={exp.id}
+              key={company.id}
               variants={fadeInUp}
               className="relative group"
             >
-              {/* Experience Card - Perfectly Balanced Height (28px top/bottom, 36px left/right) */}
+              {/* Company Card: one card per company, one block per role */}
               <div 
                 className="w-full bg-white/90 dark:bg-[#121212]/95 backdrop-blur-xl border border-neutral-200/80 dark:border-white/10 rounded-2xl sm:rounded-3xl shadow-xl dark:shadow-[0_15px_35px_rgba(0,0,0,0.35)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(37,211,102,0.15)] hover:border-accent/50 flex flex-col"
                 style={{ padding: '28px 36px' }}
               >
-                
-                {/* Inset Content Wrapper */}
-                <div className="w-full flex flex-col">
-
-                  {/* Header Section: Title Row + Company Info Row */}
-                  <div 
-                    className="flex flex-col gap-3 border-b border-neutral-200/60 dark:border-white/10"
-                    style={{ paddingBottom: '18px', marginBottom: '24px' }}
-                  >
-                    {/* Top Row: Job Title (left) & Type (right text) */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 w-full">
-                      <h3 className="text-xl sm:text-2xl font-extrabold text-neutral-900 dark:text-white tracking-tight">
-                        {exp.title}
-                      </h3>
-                      <span className="text-accent-text font-bold text-xs sm:text-sm uppercase tracking-wider shrink-0">
-                        {exp.type}
-                      </span>
-                    </div>
-
-                    {/* Second Row: Company, Location, Date Range */}
-                    <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm">
-                      <div className="flex items-center gap-1.5 text-accent-text font-semibold">
-                        <Building2 className="w-4.5 h-4.5 text-accent shrink-0" />
-                        <span>{exp.company}</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 text-neutral-500 dark:text-neutral-400 font-medium">
-                        <MapPin className="w-4.5 h-4.5 text-neutral-400 dark:text-neutral-500 shrink-0" />
-                        <span>{exp.location}</span>
-                      </div>
-                      <div className="flex items-center gap-1.5 text-neutral-500 dark:text-neutral-400 font-medium">
-                        <Calendar className="w-4.5 h-4.5 text-neutral-400 dark:text-neutral-500 shrink-0" />
-                        <span>{exp.dateRange}</span>
-                      </div>
-                    </div>
+                {/* Company header */}
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm sm:text-base" style={{ marginBottom: '24px' }}>
+                  <div className="flex items-center gap-1.5 text-accent-text font-bold">
+                    <Building2 className="w-4.5 h-4.5 text-accent shrink-0" />
+                    <span>{company.company}</span>
                   </div>
-
-                  {/* Third Section: Balanced Bullet Points */}
-                  <ul className="space-y-3.5 sm:space-y-4" style={{ marginTop: '2px', marginBottom: '4px' }}>
-                    {exp.highlights.map((point, index) => (
-                      <li key={index} className="flex items-start gap-3.5 text-neutral-700 dark:text-neutral-300 text-sm sm:text-base leading-relaxed font-normal">
-                        <CheckCircle2 className="w-4.5 h-4.5 text-accent shrink-0 mt-0.5" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Bottom Section: Technologies as Clean Text */}
-                  <div 
-                    className="w-full border-t border-neutral-200/60 dark:border-white/10 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm font-medium"
-                    style={{ marginTop: '24px', paddingTop: '20px' }}
-                  >
-                    <span className="text-neutral-400 dark:text-neutral-500 font-bold uppercase tracking-wider text-xs mr-0.5">
-                      Technologies:
-                    </span>
-                    {exp.technologies.map((tech, index) => (
-                      <span
-                        key={index}
-                        className="text-neutral-700 dark:text-neutral-300 font-semibold hover:text-accent-text transition-colors"
-                      >
-                        {tech}{index < exp.technologies.length - 1 ? ' •' : ''}
-                      </span>
-                    ))}
-                  </div>
-
+                  {company.location && (
+                    <div className="flex items-center gap-1.5 text-neutral-500 dark:text-neutral-400 font-medium">
+                      <MapPin className="w-4.5 h-4.5 text-neutral-400 dark:text-neutral-500 shrink-0" />
+                      <span>{company.location}</span>
+                    </div>
+                  )}
                 </div>
 
+                <div className="w-full flex flex-col gap-10">
+                  {company.roles.map((role, roleIndex) => (
+                    <div key={roleIndex} className="w-full flex flex-col">
+                      <div
+                        className="flex flex-col gap-3 border-b border-neutral-200/60 dark:border-white/10"
+                        style={{ paddingBottom: '18px', marginBottom: '24px' }}
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-3 w-full">
+                          <h3 className="text-xl sm:text-2xl font-extrabold text-neutral-900 dark:text-white tracking-tight">
+                            {role.title}
+                          </h3>
+                          {role.type && (
+                            <span className="text-accent-text font-bold text-xs sm:text-sm uppercase tracking-wider shrink-0">
+                              {role.type}
+                            </span>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-1.5 text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 font-medium">
+                          <Calendar className="w-4.5 h-4.5 text-neutral-400 dark:text-neutral-500 shrink-0" />
+                          <span>{role.dateRange}</span>
+                        </div>
+                      </div>
+
+                      <ul className="space-y-3.5 sm:space-y-4" style={{ marginTop: '2px', marginBottom: '4px' }}>
+                        {role.highlights.map((point, index) => (
+                          <li key={index} className="flex items-start gap-3.5 text-neutral-700 dark:text-neutral-300 text-sm sm:text-base leading-relaxed font-normal">
+                            <CheckCircle2 className="w-4.5 h-4.5 text-accent shrink-0 mt-0.5" />
+                            <span>{point}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      {role.technologies?.length > 0 && (
+                        <div
+                          className="w-full border-t border-neutral-200/60 dark:border-white/10 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm font-medium"
+                          style={{ marginTop: '24px', paddingTop: '20px' }}
+                        >
+                          <span className="text-neutral-400 dark:text-neutral-500 font-bold uppercase tracking-wider text-xs mr-0.5">
+                            Technologies:
+                          </span>
+                          {role.technologies.map((tech, index) => (
+                            <span
+                              key={index}
+                              className="text-neutral-700 dark:text-neutral-300 font-semibold hover:text-accent-text transition-colors"
+                            >
+                              {tech}{index < role.technologies.length - 1 ? ' •' : ''}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
             </motion.div>
           ))}

@@ -2,46 +2,54 @@ import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer } from '../../animations/variants.jsx';
 import skillsData from '../../assets/data/skills.json';
 import {
-  SiHtml5,
-  SiCss,
-  SiJavascript,
-  SiReact,
-  SiTailwindcss,
-  SiNodedotjs,
-  SiExpress,
+  SiTypescript,
   SiPython,
-  SiGit,
-  SiGithub,
+  SiNextdotjs,
+  SiReact,
+  SiNestjs,
+  SiGraphql,
+  SiPrisma,
+  SiFastapi,
+  SiFlask,
+  SiPostgresql,
+  SiRedis,
+  SiFirebase,
   SiDocker,
-  SiTensorflow,
-  SiKeras,
+  SiGithubactions,
+  SiRailway,
+  SiVercel,
+  SiRender,
+  SiPytorch,
   SiOpencv,
-  SiScikitlearn
+  SiModelcontextprotocol,
+  SiClaude,
+  SiK6,
 } from 'react-icons/si';
-import { FaAws } from 'react-icons/fa';
 
+// Skills without an entry here render as text-only tags.
 const skillIconMap = {
-  HTML5: SiHtml5,
-  CSS3: SiCss,
-  JavaScript: SiJavascript,
-  ReactJS: SiReact,
-  TailwindCSS: SiTailwindcss,
-  NodeJS: SiNodedotjs,
-  Express: SiExpress,
+  TypeScript: SiTypescript,
   Python: SiPython,
-  Git: SiGit,
-  GitHub: SiGithub,
+  'Next.js': SiNextdotjs,
+  React: SiReact,
+  NestJS: SiNestjs,
+  GraphQL: SiGraphql,
+  Prisma: SiPrisma,
+  FastAPI: SiFastapi,
+  Flask: SiFlask,
+  'PostgreSQL (RLS)': SiPostgresql,
+  Redis: SiRedis,
+  'Firebase (FCM)': SiFirebase,
   Docker: SiDocker,
-  AWS: FaAws,
-  TensorFlow: SiTensorflow,
-  Keras: SiKeras,
+  'GitHub Actions': SiGithubactions,
+  Railway: SiRailway,
+  Vercel: SiVercel,
+  Render: SiRender,
+  PyTorch: SiPytorch,
   OpenCV: SiOpencv,
-  'Machine Learning': SiScikitlearn,
-};
-
-const formatCategoryTitle = (key) => {
-  if (key === 'ai_ml') return 'AI / ML';
-  return key.replace('_', ' ');
+  MCP: SiModelcontextprotocol,
+  'Claude Code': SiClaude,
+  k6: SiK6,
 };
 
 const Skills = () => {
@@ -68,7 +76,7 @@ const Skills = () => {
             Skills & Expertise
           </h2>
           <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal max-w-xl">
-            My technical skills, frameworks, tools, and proficiencies.
+            Technologies I have used, grouped by area.
           </p>
         </motion.div>
         
@@ -80,32 +88,39 @@ const Skills = () => {
           viewport={{ once: true }}
           className="flex flex-col gap-[76px] w-full"
         >
-          {Object.entries(skillsData).map(([category, skills]) => (
-            <motion.div key={category} variants={fadeInUp} className="w-full">
-              {/* Category Heading with Perfectly Aligned Green Accent Indicator */}
-              <h3 className="text-2xl sm:text-[26px] lg:text-[28px] font-black tracking-tight mb-6 capitalize text-neutral-900 dark:text-white flex items-center gap-3.5">
+          {skillsData.groups.map((group) => (
+            <motion.div key={group.name} variants={fadeInUp} className="w-full">
+              <h3 className="text-2xl sm:text-[26px] lg:text-[28px] font-black tracking-tight mb-6 text-neutral-900 dark:text-white flex items-center gap-3.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-accent shrink-0 inline-block" />
-                <span>{formatCategoryTitle(category)}</span>
+                <span>{group.name}</span>
               </h3>
 
-              {/* Skill Cards Responsive CSS Grid (Equal Dimension 56px Height Cards) */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
-                {skills.map((skill, index) => {
-                  const IconComp = skillIconMap[skill.name] || SiJavascript;
+              <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 list-none p-0 m-0">
+                {group.items.map((skill) => {
+                  const IconComp = skillIconMap[skill.name];
                   return (
-                    <motion.div
-                      key={index}
+                    <motion.li
+                      key={skill.name}
                       whileHover={{ y: -4, scale: 1.02 }}
-                      className="glass bg-white/80 dark:bg-[#141414]/90 backdrop-blur-md rounded-2xl px-4 sm:px-5 h-[56px] min-h-[56px] w-full border border-neutral-200/60 dark:border-white/10 flex items-center justify-center gap-3 transition-all duration-250 ease-out hover:border-accent/60 hover:shadow-[0_0_20px_rgba(37,211,102,0.22)] group cursor-pointer"
+                      className="glass bg-white/80 dark:bg-[#141414]/90 backdrop-blur-md rounded-2xl px-4 sm:px-5 py-4 w-full border border-neutral-200/60 dark:border-white/10 flex flex-col gap-2 transition-all duration-250 ease-out hover:border-accent/60 hover:shadow-[0_0_20px_rgba(37,211,102,0.22)] group"
                     >
-                      <IconComp className="w-5 h-5 text-accent/90 group-hover:text-accent group-hover:scale-110 transition-transform duration-250 shrink-0" />
-                      <span className="font-bold text-neutral-800 dark:text-neutral-200 text-[14px] sm:text-[15px] group-hover:text-neutral-900 dark:group-hover:text-white transition-colors duration-250 truncate">
-                        {skill.name}
-                      </span>
-                    </motion.div>
+                      <div className="flex items-center gap-3 min-w-0">
+                        {IconComp && (
+                          <IconComp aria-hidden="true" className="w-5 h-5 text-accent/90 group-hover:text-accent group-hover:scale-110 transition-transform duration-250 shrink-0" />
+                        )}
+                        <span className="font-bold text-neutral-800 dark:text-neutral-200 text-[14px] sm:text-[15px] group-hover:text-neutral-900 dark:group-hover:text-white transition-colors duration-250">
+                          {skill.name}
+                        </span>
+                      </div>
+                      {skill.description && (
+                        <p className="text-xs sm:text-[13px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                          {skill.description}
+                        </p>
+                      )}
+                    </motion.li>
                   );
                 })}
-              </div>
+              </ul>
             </motion.div>
           ))}
         </motion.div>

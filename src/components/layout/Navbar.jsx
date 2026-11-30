@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu as MenuIcon, X as XIcon } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ThemeToggle from '../common/ThemeToggle.jsx';
+import profile from '../../assets/data/profile.json';
 
 const SmallNavbarLogo = () => (
   <svg className="w-8 h-8 sm:w-[36px] sm:h-[36px] shrink-0 transition-all duration-200 group-hover:scale-105 group-hover:drop-shadow-[0_0_10px_rgba(37,211,102,0.5)]" viewBox="0 0 140 120" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -44,10 +45,10 @@ const Navbar = () => {
   const navLinks = [
     { path: '/#home', label: 'Home' },
     { path: '/#about', label: 'About' },
-    { path: '/#skills', label: 'Skills' },
-    { path: '/#projects', label: 'Projects' },
-    { path: '/#certifications', label: 'Certifications' },
     { path: '/#experience', label: 'Experience' },
+    { path: '/#projects', label: 'Projects' },
+    { path: '/#skills', label: 'Skills' },
+    { path: '/#achievements', label: 'Achievements' },
     { path: '/#contact', label: 'Contact' },
   ];
 
@@ -94,10 +95,10 @@ const Navbar = () => {
           <SmallNavbarLogo />
           <div className="flex flex-col justify-center">
             <span className="text-[17px] sm:text-[19px] font-extrabold font-sans tracking-tight text-neutral-900 dark:text-white group-hover:text-accent-text transition-colors duration-200 leading-none">
-              AKSHAY RR
+              {profile.name.toUpperCase()}
             </span>
             <span className="hidden sm:block text-[9.5px] sm:text-[10px] font-bold tracking-[1.8px] text-accent-text uppercase leading-none mt-0.5">
-              FULL-STACK ENGINEER
+              {profile.headline.toUpperCase()}
             </span>
           </div>
         </Link>

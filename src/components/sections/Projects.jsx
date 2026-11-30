@@ -26,7 +26,7 @@ const Projects = () => {
             Featured Projects
           </h2>
           <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-300 leading-relaxed font-normal max-w-2xl">
-            A collection of AI/ML, Full Stack, and Production-ready applications built using modern technologies.
+            Selected AI/ML and full-stack projects.
           </p>
         </motion.div>
         

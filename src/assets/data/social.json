@@ -1,7 +1,8 @@
 {
-  "email": null,
-  "linkedin": null,
+  "email": "mailto:akshayrr04@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/akshay-rr",
   "github": "https://github.com/Akshayrr07",
-  "twitter": null,
-  "portfolio": null
+  "leetcode": "https://leetcode.com/u/Akshay_RR/",
+  "website": "https://akshayrr.techwizards.workers.dev/",
+  "resume": "/Akshay_RR_Resume.pdf"
 }
