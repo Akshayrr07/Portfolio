@@ -69,24 +69,16 @@
   {
     "id": "altursity",
     "company": "Altursity Tech Solutions",
-    "location": "Chennai, TN",
+    "location": "Chennai, India",
     "roles": [
       {
-        "title": "Web Developer Intern",
-        "dateRange": "Dec 2024 – Feb 2025",
-        "type": "Internship",
+        "title": "Full-Stack Web Developer Intern",
+        "dateRange": "Aug 2023",
+        "type": "Internship, on-site",
         "highlights": [
-          "Built a responsive coffee shop web application using React.js and dynamic UI components.",
-          "Integrated an AI chatbot assistant for real-time customer inquiries and automated ordering flows.",
-          "Optimized frontend component structure for responsive design across mobile and desktop devices."
+          "Built a coffee shop website with an NLP chatbot."
         ],
-        "technologies": [
-          "React.js",
-          "JavaScript",
-          "HTML5",
-          "CSS3",
-          "Responsive Design"
-        ]
+        "technologies": []
       }
     ]
   }

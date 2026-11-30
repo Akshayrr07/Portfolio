@@ -8,18 +8,24 @@
     "role": null,
     "period": null,
     "highlights": [
-      "Built a two-stage chest X-ray classifier: 93%+ accuracy on normal vs. pneumonia, then a second stage for bacterial vs. viral.",
+      "Built a two-stage chest X-ray classifier: 93%+ accuracy on normal vs. pneumonia, and about 76% on the second stage, bacterial vs. viral.",
       "Deduplicated the data to 5,891 unique images with SHA256 and used a 70/15/15 split with leakage checks.",
-      "Served PyTorch models from a Dockerized FastAPI backend with OpenCV preprocessing; the Next.js frontend shows Grad-CAM heatmaps of the lung regions behind each prediction."
+      "Served PyTorch models from a Dockerized FastAPI backend with OpenCV preprocessing; the Next.js frontend shows Grad-CAM heatmaps of the lung regions behind each prediction.",
+      "Built for research use; not clinically validated."
     ],
-    "stack": ["PyTorch", "FastAPI", "Next.js", "Docker"],
+    "stack": [
+      "PyTorch",
+      "FastAPI",
+      "Next.js",
+      "Docker"
+    ],
     "links": {
       "github": "https://github.com/Akshayrr07/pneumonia-detection",
       "demo": null
     },
     "featured": true,
     "outcome": {
-      "text": "93%+ accuracy on normal vs. pneumonia classification",
+      "text": "93%+ accuracy on the normal vs. pneumonia stage",
       "verified": true
     },
     "image": null
@@ -36,10 +42,15 @@
       "Trained a U-Net with a ResNet34 encoder on BCE + Dice loss to segment roads from satellite images.",
       "Deployed a Flask + Gunicorn POST /predict API on Render that accepts PNG, JPG, and TIFF, with a React frontend on Vercel."
     ],
-    "stack": ["PyTorch", "Flask", "React", "Vite"],
+    "stack": [
+      "PyTorch",
+      "Flask",
+      "React",
+      "Vite"
+    ],
     "links": {
       "github": "https://github.com/Akshayrr07/Road_extraction",
-      "demo": null
+      "demo": "https://road-extraction-livid.vercel.app"
     },
     "featured": true,
     "outcome": {
@@ -57,7 +68,12 @@
     "role": null,
     "period": null,
     "highlights": [],
-    "stack": ["React", "Node.js", "MongoDB", "Express"],
+    "stack": [
+      "React",
+      "Node.js",
+      "MongoDB",
+      "Express"
+    ],
     "links": {
       "github": null,
       "demo": null

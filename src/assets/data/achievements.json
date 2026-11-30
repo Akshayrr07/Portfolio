@@ -8,14 +8,6 @@
     "description": "Published paper on pneumonia detection from chest X-rays."
   },
   {
-    "id": "sih-finalist",
-    "type": "hackathon",
-    "title": "Smart India Hackathon Finalist",
-    "issuer": "Smart India Hackathon",
-    "year": null,
-    "description": "Reached the finals with the road extraction from satellite images project."
-  },
-  {
     "id": "hackathons",
     "type": "hackathon",
     "title": "5+ Hackathons",
