@@ -4,6 +4,7 @@
 
 @theme {
   --color-accent: #25D366;
+  --color-accent-text: #0B6E36;
   --color-dark-bg: #0b0b0b;
   --color-dark-card: #1a1a1a;
 }
