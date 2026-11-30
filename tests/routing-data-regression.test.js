@@ -115,3 +115,37 @@ function isRenderableExternalLink(value) {
     return false;
   }
 }
+
+test('theme defines semantic tokens for both light and dark', async () => {
+  const css = await readSource('../src/index.css');
+  const dark = css.slice(css.indexOf('.dark {'));
+  const tokens = ['bg', 'surface', 'text', 'muted', 'border', 'primary', 'accent-text', 'ring'];
+
+  for (const name of tokens) {
+    assert.match(css, new RegExp(`--color-${name}:`), `missing light token --color-${name}`);
+    assert.match(dark, new RegExp(`--color-${name}:`), `missing dark token --color-${name}`);
+  }
+  for (const name of ['--color-accent:', '--text-display:', '--radius-card:', '--duration-base:', '--ease-standard:']) {
+    assert.ok(css.includes(name), `missing token ${name}`);
+  }
+});
+
+test('hero renders its slots from a profile prop and hides empty ones', async () => {
+  const source = await readSource('../src/components/sections/Hero.jsx');
+
+  assert.match(source, /const Hero = \(\{ profile = DEFAULT_PROFILE \}\)/);
+  assert.match(source, /stats\.length > 0/);
+  assert.match(source, /ctas\.map\(/);
+  assert.match(source, /useReducedMotion\(\)/);
+});
+
+test('project card hides optional fields instead of inventing them', async () => {
+  const source = await readSource('../src/components/project/ProjectCard.jsx');
+
+  for (const field of ['project.role', 'project.period', 'project.highlights', 'project.outcome', 'project.stack', 'project.links']) {
+    assert.ok(source.includes(field), `ProjectCard should read optional ${field}`);
+  }
+  assert.match(source, /project\.techStack/);
+  assert.match(source, /outcome\.verified !== false/);
+  assert.match(source, /metrics\.length > 0/);
+});
