@@ -13,8 +13,9 @@ const Certifications = () => {
   return (
     <Section tight>
       <SectionHeader
-        number="05.2"
         title="Certifications"
+        as="h3"
+        size="sub"
         description="Courses and certificates completed alongside my degree."
       />
 
@@ -35,10 +36,10 @@ const Certifications = () => {
                 <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                 <IconComponent aria-hidden="true" className="w-5 h-5 text-accent-text shrink-0" />
               </div>
-              <h3 className="text-lead font-bold text-text">{item.title}</h3>
+              <h4 className="text-body font-bold text-text">{item.title}</h4>
               <p className="font-mono text-meta tracking-wide text-accent-text">
                 {item.issuer}
-                {item.year ? ` · ${item.year}` : ''}
+                {item.year ? <span className="whitespace-nowrap">{` · ${item.year}`}</span> : ''}
               </p>
               {item.description && <p className="text-body text-muted">{item.description}</p>}
             </motion.li>

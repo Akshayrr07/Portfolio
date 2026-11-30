@@ -26,7 +26,7 @@ const Achievements = () => {
       <motion.ul
         variants={staggerContainer}
         {...reveal}
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 list-none"
+        className="flex flex-wrap gap-6 list-none"
       >
         {achievements.map((item, index) => {
           const IconComponent = typeIconMap[item.type] || Medal;
@@ -34,19 +34,19 @@ const Achievements = () => {
             <motion.li
               key={item.id}
               variants={fadeInUp}
-              className="h-full flex flex-col gap-4 rounded-card border border-border bg-surface p-6 transition-colors duration-[var(--duration-base)] hover:border-border-strong"
+              className="grow basis-full sm:basis-[calc(50%-0.75rem)] lg:basis-[calc(33.333%-1rem)] flex flex-col gap-4 rounded-card border border-border bg-surface p-6 transition-colors duration-[var(--duration-base)] hover:border-border-strong"
             >
               <div className="flex items-center justify-between gap-3 font-mono text-meta tracking-wide text-muted">
                 <span>
                   <span aria-hidden="true">{String(index + 1).padStart(2, '0')} / </span>
-                  {item.type}
+                  <span className="capitalize">{item.type}</span>
                 </span>
                 <IconComponent aria-hidden="true" className="w-5 h-5 text-accent-text shrink-0" />
               </div>
               <h3 className="text-lead font-bold text-text">{item.title}</h3>
               <p className="font-mono text-meta tracking-wide text-accent-text">
                 {item.issuer}
-                {item.year ? ` · ${item.year}` : ''}
+                {item.year ? <span className="whitespace-nowrap">{` · ${item.year}`}</span> : ''}
               </p>
               {item.description && <p className="text-body text-muted">{item.description}</p>}
             </motion.li>
