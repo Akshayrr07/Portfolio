@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 14 104 92" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+  <style>
+    .first { stroke: #111111; }
+    @media (prefers-color-scheme: dark) { .first { stroke: #ffffff; } }
+  </style>
+  <g class="first">
+    <path d="M 28 90 V 30 H 48 C 58 30 66 36 66 45 C 66 54 58 60 48 60 H 28" />
+    <path d="M 46 60 L 66 90" />
+  </g>
+  <g stroke="#25D366">
+    <path d="M 68 90 V 30 H 88 C 98 30 106 36 106 45 C 106 54 98 60 88 60 H 68" />
+    <path d="M 86 60 L 106 90" />
+  </g>
+</svg>

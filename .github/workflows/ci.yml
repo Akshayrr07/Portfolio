@@ -4,11 +4,13 @@ on:
   push:
     branches:
       - main
+      - staging
       - master
       - Dev
   pull_request:
     branches:
       - main
+      - staging
       - master
       - Dev
 
@@ -34,6 +36,9 @@ jobs:
 
       - name: Run Lint
         run: npm run lint
+
+      - name: Run Tests
+        run: npm test
 
       - name: Run Build
         run: npm run build

@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion';
 import { staggerContainer } from '../../animations/variants';
+import useReveal from '../../hooks/useReveal';
 import ProjectCard from './ProjectCard';
 import projectsData from '../../assets/data/projects.json';
 
 const ProjectGrid = ({ category = null }) => {
+  const reveal = useReveal();
   const filteredProjects = category
     ? projectsData.filter(p => p.category === category)
     : projectsData;
@@ -11,17 +13,15 @@ const ProjectGrid = ({ category = null }) => {
   return (
     <motion.div
       variants={staggerContainer}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true }}
-      className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 items-stretch w-full"
+      {...reveal}
+      className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch w-full"
     >
       {filteredProjects.length > 0 ? (
-        filteredProjects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+        filteredProjects.map((project, index) => (
+          <ProjectCard key={project.id} project={project} index={index} />
         ))
       ) : (
-        <div className="col-span-full py-16 text-center text-neutral-500 dark:text-neutral-400">
+        <div className="col-span-full py-16 text-center text-muted">
           No projects found in this category.
         </div>
       )}

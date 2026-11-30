@@ -1,0 +1,66 @@
+[
+  {
+    "id": "imstem-2026",
+    "type": "publication",
+    "title": "AI Based Pneumonia Detection using CNN and Transfer Learning",
+    "issuer": "IMSTEM 2026, St. Joseph's College, Chennai",
+    "year": 2026,
+    "description": "Published paper on pneumonia detection from chest X-rays."
+  },
+  {
+    "id": "hackathons",
+    "type": "hackathon",
+    "title": "5+ Hackathons",
+    "issuer": "Competitive hackathons",
+    "year": null,
+    "description": "Competed in 5+ hackathons, reaching the Smart India Hackathon finals and one other semi-final."
+  },
+  {
+    "id": "code-redemption",
+    "type": "hackathon",
+    "title": "National Level Hackathon Organizer",
+    "issuer": "CODE REDEMPTION",
+    "year": null,
+    "description": "Organized CODE REDEMPTION, a national-level 24-hour hackathon."
+  },
+  {
+    "id": "best-paper",
+    "type": "award",
+    "title": "Best Paper Award",
+    "issuer": "PSGCAS, Coimbatore",
+    "year": null,
+    "description": "Best Paper Award at PSGCAS, Coimbatore."
+  },
+  {
+    "id": "project-expo-skec",
+    "type": "award",
+    "title": "3rd Place, Project Expo",
+    "issuer": "SKEC",
+    "year": null,
+    "description": "Third place at the SKEC Project Expo."
+  },
+  {
+    "id": "project-presentation-jsrec",
+    "type": "award",
+    "title": "2nd Place, Project Presentation",
+    "issuer": "JSREC",
+    "year": null,
+    "description": "Second place in Project Presentation at JSREC."
+  },
+  {
+    "id": "leetcode",
+    "type": "competitive",
+    "title": "506 LeetCode Problems Solved",
+    "issuer": "LeetCode",
+    "year": null,
+    "description": "Solved 506 LeetCode problems, 95 of them Hard."
+  },
+  {
+    "id": "hackerrank-gold",
+    "type": "competitive",
+    "title": "HackerRank Gold Badges",
+    "issuer": "HackerRank",
+    "year": null,
+    "description": "Gold badges in Python, Java, and SQL."
+  }
+]

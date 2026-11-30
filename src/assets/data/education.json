@@ -1,0 +1,18 @@
+[
+  {
+    "id": "btech",
+    "institution": "Jai Shriram Engineering College",
+    "location": "Tirupur, India",
+    "degree": "B.Tech, AI and Data Science",
+    "result": "CGPA 8.7/10, First Class with Distinction",
+    "dateRange": "Nov 2022 – May 2026"
+  },
+  {
+    "id": "school",
+    "institution": "Jaycees Matriculation Higher Secondary School",
+    "location": "Tirupur, India",
+    "degree": "Higher Secondary (12th) and Secondary (10th)",
+    "result": "12th: 90% | 10th: 97%",
+    "dateRange": "2020 – 2022"
+  }
+]

@@ -1,56 +1,143 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;700&family=League+Gothic&display=swap');
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+/* Minimal theme tokens (Track C1). `static` keeps every token in the output so
+   the .dark overrides below always apply and raw var() use in CSS works.
+   Light values live here; dark values override in `.dark`.
+   Text-bearing pairs are checked by scripts/check-theme-contrast.mjs. */
+@theme static {
+  /* Surfaces and text */
+  --color-bg: #f5f5f5;
+  --color-surface: #ffffff;
+  --color-surface-2: #ececec;
+  --color-text: #111111;
+  --color-muted: #525252;
+  --color-border: #d4d4d4;
+  --color-border-strong: #8a8a8a;
+
+  /* Primary action: neutral solid, so the accent stays the single highlight */
+  --color-primary: #111111;
+  --color-primary-ink: #f5f5f5;
+
+  /* One accent. #25D366 is the brand fill; accent-text is the readable form
+     for text and thin strokes, accent-ink sits on top of an accent fill. */
   --color-accent: #25D366;
+  --color-accent-text: #0B6E36;
+  --color-accent-ink: #0b0b0b;
+  --color-ring: #0B6E36;
+
+  /* Legacy names still used by older sections */
   --color-dark-bg: #0b0b0b;
   --color-dark-card: #1a1a1a;
+
+  /* Type scale (new names, so default Tailwind sizes are untouched) */
+  --text-meta: 0.75rem;
+  --text-meta--line-height: 1.4;
+  --text-body: 1rem;
+  --text-body--line-height: 1.7;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.65;
+  --text-heading: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+  --text-heading--line-height: 1.15;
+  --text-display: clamp(2.75rem, 1.5rem + 5vw, 5.25rem);
+  --text-display--line-height: 1;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* Spacing, on a 4px base (use as var(--space-*) or via arbitrary values) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-gutter: clamp(1rem, 4vw, 2rem);
+  --space-section: clamp(4rem, 10vw, 8rem);
+
+  /* Radii (new names; default rounded-* utilities are untouched) */
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 500ms;
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+.dark {
+  --color-bg: #0b0b0b;
+  --color-surface: #141414;
+  --color-surface-2: #1c1c1c;
+  --color-text: #f5f5f5;
+  --color-muted: #a3a3a3;
+  --color-border: #2a2a2a;
+  --color-border-strong: #666666;
+  --color-primary: #f5f5f5;
+  --color-primary-ink: #0b0b0b;
+  --color-accent-text: #25D366;
+  --color-ring: #25D366;
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
-body {
-  font-family: 'League Spartan', sans-serif;
-  background-color: #0b0b0b;
-  color: #f5f5f5;
-  transition: background-color 0.4s ease, color 0.4s ease;
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    font-family: 'League Spartan', sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
 }
 
-body.light {
-  background-color: #f5f5f5;
-  color: #111;
-}
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
 
-.glass {
-  background: rgba(255, 255, 255, 0.05);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
 
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
+    border-width: 1px;
+    border-style: solid;
+    border-color: rgba(255, 255, 255, 0.12);
 
-  border-width: 1px;
-  border-style: solid;
-  border-color: rgba(255, 255, 255, 0.12);
+    transition:
+      background 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+  }
 
-  transition:
-    background 0.3s ease,
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
-}
+  body.light .glass {
+    background: rgba(255, 255, 255, 0.9);
 
-body.light .glass {
-  background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(0, 0, 0, 0.12);
 
-  border-color: rgba(0, 0, 0, 0.12);
-
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  }
 }
