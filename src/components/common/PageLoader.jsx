@@ -6,9 +6,9 @@ const PageLoader = ({ label = 'Loading' }) => (
   >
     <span
       aria-hidden="true"
-      className="h-8 w-8 animate-spin rounded-full border-2 border-neutral-300 border-t-accent dark:border-neutral-700 dark:border-t-accent"
+      className="h-8 w-8 animate-spin rounded-full border-2 border-border-strong border-t-accent-text"
     />
-    <span className="text-sm font-medium text-neutral-600 dark:text-neutral-300">{label}…</span>
+    <span className="font-mono text-meta tracking-wide text-muted">{label}…</span>
   </div>
 );
 

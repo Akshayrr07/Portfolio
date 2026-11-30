@@ -14,7 +14,7 @@ const ProjectGrid = ({ category = null }) => {
     <motion.div
       variants={staggerContainer}
       {...reveal}
-      className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch w-full"
+      className={`grid grid-cols-1 ${filteredProjects.length === 3 ? '' : 'md:grid-cols-2'} lg:grid-cols-3 gap-6 items-stretch w-full`}
     >
       {filteredProjects.length > 0 ? (
         filteredProjects.map((project, index) => (

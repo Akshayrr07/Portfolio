@@ -32,7 +32,7 @@ const Experience = () => {
             />
 
             <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
-              <h3 className="text-heading font-bold tracking-tight text-text">{company.company}</h3>
+              <h3 className="text-lead font-bold tracking-tight text-text">{company.company}</h3>
               {company.location && (
                 <p className="font-mono text-meta tracking-wide text-muted">{company.location}</p>
               )}
@@ -47,7 +47,7 @@ const Experience = () => {
                   </div>
 
                   <div className="min-w-0 flex flex-col gap-5">
-                    <h4 className="text-lead font-bold text-text">{role.title}</h4>
+                    <h4 className="text-body font-bold text-text">{role.title}</h4>
 
                     <ul className="flex flex-col gap-3 list-none">
                       {role.highlights.map((point, index) => (

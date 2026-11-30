@@ -9,7 +9,7 @@ const Education = () => {
 
   return (
     <Section tight>
-      <SectionHeader number="05.1" title="Education" />
+      <SectionHeader title="Education" as="h3" size="sub" />
 
       <motion.ul variants={staggerContainer} {...reveal} className="border-t border-border list-none">
         {education.map((item) => (
@@ -23,7 +23,7 @@ const Education = () => {
               {item.location && <p>{item.location}</p>}
             </div>
             <div className="min-w-0 flex flex-col gap-1.5">
-              <h3 className="text-lead font-bold text-text">{item.institution}</h3>
+              <h4 className="text-body font-bold text-text">{item.institution}</h4>
               <p className="text-body font-semibold text-accent-text">{item.degree}</p>
               {item.result && <p className="text-body text-muted">{item.result}</p>}
             </div>
