@@ -15,6 +15,11 @@ class ErrorBoundary extends Component {
       return this.props.children;
     }
 
+    // Inline boundaries (e.g. the 3D mark) pass a quiet fallback instead of the full-page error.
+    if (this.props.fallback !== undefined) {
+      return this.props.fallback;
+    }
+
     return (
       <section
         role="alert"
