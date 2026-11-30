@@ -1,6 +1,22 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight as ArrowRightIcon } from 'lucide-react';
 
+// Magnetic pull for primary CTAs: the button leans up to 6px toward the pointer.
+// Pointer-only; the CSS that applies it is gated on hover + no reduced motion.
+const MAGNET_MAX = 6;
+const pull = (event) => {
+  const el = event.currentTarget;
+  const rect = el.getBoundingClientRect();
+  const nx = (event.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+  const ny = (event.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+  el.style.setProperty('--mx', (Math.max(-1, Math.min(1, nx)) * MAGNET_MAX).toFixed(1));
+  el.style.setProperty('--my', (Math.max(-1, Math.min(1, ny)) * MAGNET_MAX).toFixed(1));
+};
+const release = (event) => {
+  event.currentTarget.style.removeProperty('--mx');
+  event.currentTarget.style.removeProperty('--my');
+};
+
 const Button = ({ children, variant = 'primary', onClick, href, to, className = '', showIcon = true, size = 'default' }) => {
   const sizeClasses = size === 'large'
     ? 'min-w-[160px] sm:min-w-[180px] h-[56px] px-8 sm:px-10 rounded-card text-base sm:text-[16px]'
@@ -14,13 +30,17 @@ const Button = ({ children, variant = 'primary', onClick, href, to, className = 
     glass: 'bg-surface text-text border border-border hover:border-border-strong',
   };
 
+  const magnet = variant === 'primary' ? { onPointerMove: pull, onPointerLeave: release } : {};
+  const classes = `${baseClasses} ${variants[variant]} ${variant === 'primary' ? 'agent-magnetic' : ''} ${className}`;
+
   const targetPath = to || (href && href.startsWith('/') ? href : null);
 
   if (targetPath) {
     return (
       <Link
         to={targetPath}
-        className={`${baseClasses} ${variants[variant]} ${className}`}
+        className={classes}
+        {...magnet}
       >
         <span>{children}</span>
         {showIcon && <ArrowRightIcon className="w-[18px] h-[18px] shrink-0 transition-transform duration-300 group-hover:translate-x-1" />}
@@ -37,7 +57,8 @@ const Button = ({ children, variant = 'primary', onClick, href, to, className = 
   return (
     <Component
       {...props}
-      className={`${baseClasses} ${variants[variant]} ${className}`}
+      {...magnet}
+      className={classes}
     >
       <span>{children}</span>
       {showIcon && <ArrowRightIcon className="w-[18px] h-[18px] shrink-0 transition-transform duration-300 group-hover:translate-x-1" />}

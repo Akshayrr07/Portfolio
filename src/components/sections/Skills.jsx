@@ -77,11 +77,14 @@ const Skills = () => {
               {group.name}
             </h3>
 
-            <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-px bg-border border border-border rounded-card overflow-hidden list-none">
+            <ul className="flex flex-wrap gap-px bg-border border border-border rounded-card overflow-hidden list-none">
               {group.items.map((skill) => {
                 const IconComp = skillIconMap[skill.name];
                 return (
-                  <li key={skill.name} className="bg-surface p-5 flex flex-col gap-2 min-w-0">
+                  <li
+                    key={skill.name}
+                    className="bg-surface p-5 flex flex-col gap-2 min-w-0 grow basis-full sm:basis-[calc(50%-1px)] xl:basis-[calc(33.333%-1px)]"
+                  >
                     <div className="flex items-center gap-3 min-w-0">
                       {IconComp && (
                         <IconComp aria-hidden="true" className="w-5 h-5 text-accent-text shrink-0" />

@@ -38,6 +38,7 @@ const ProjectCard = ({ project, index }) => {
 
   return (
     <motion.article
+      data-agent-target="project"
       variants={fadeInUp}
       className="group relative h-full flex flex-col rounded-card border border-border bg-surface transition-colors duration-[var(--duration-base)] hover:border-border-strong focus-within:border-border-strong overflow-hidden"
     >
