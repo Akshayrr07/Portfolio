@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import ErrorBoundary from '../components/common/ErrorBoundary';
-import ScrollProgress from '../components/common/ScrollProgress';
 
 // Loaded as its own chunk, after first paint, so it never weighs on the main bundle.
 const Assistant = lazy(() => import('../components/assistant/Assistant'));
@@ -33,7 +32,6 @@ const MainLayout = ({ children }) => {
       >
         Skip to main content
       </a>
-      <ScrollProgress />
       <Navbar />
       <main id={MAIN_CONTENT_ID} tabIndex={-1} className="flex-1 flex flex-col justify-between focus:outline-none">
         {children}

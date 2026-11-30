@@ -59,9 +59,9 @@ test('no layout reads in the paint/scroll path', () => {
   }
 });
 
-test('mobile and desktop branches use the 768 / 1024 breakpoints', () => {
+test('desktop circuit starts at 1024px; smaller screens use the slim lap line', () => {
   assert.match(track, /\(min-width: 1024px\)/);
-  assert.match(track, /\(min-width: 768px\)/);
+  assert.doesNotMatch(track, /isTablet/);
   assert.match(track, /mobile/);
   assert.match(track, /desktop/);
 });

@@ -8,7 +8,7 @@ import { formatHud, sectorIndex } from './lapMath';
 
 // "Telemetry lap": a fixed, decorative circuit behind the page. An accent trail
 // and a small car marker follow scroll progress; a mono HUD shows the sector.
-// Desktop/tablet draw the full invented circuit on the right edge; mobile draws
+// Desktop (>= 1024px) draws the full invented circuit on the right edge; tablet and mobile draw
 // a slim vertical lap line inside the gutter. Everything is aria-hidden.
 const CIRCUIT =
   'M290 20 C370 40 380 130 310 170 S150 210 90 250 S30 360 110 390 S320 400 350 470 S330 560 250 590 S70 600 60 680 S150 760 260 770 S380 830 330 900 S250 960 200 980';
@@ -29,8 +29,7 @@ const Car = ({ scale }) => (
 const LapTrack = () => {
   const reduced = useReducedMotion();
   const isDesktop = useMediaQuery('(min-width: 1024px)');
-  const isTablet = useMediaQuery('(min-width: 768px)');
-  const mode = isDesktop ? 'desktop' : isTablet ? 'tablet' : 'mobile';
+  const mode = isDesktop ? 'desktop' : 'mobile';
   const mobile = mode === 'mobile';
 
   const ids = useMemo(() => lap.sectors, []);

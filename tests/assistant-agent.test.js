@@ -186,7 +186,7 @@ test('face, toggle and css keep their contracts', async () => {
   const card = await read('../src/components/project/ProjectCard.jsx');
   assert.match(card, /data-agent-target="project"/);
   const layout = await read('../src/layouts/MainLayout.jsx');
-  assert.match(layout, /<ScrollProgress \/>/);
+  assert.doesNotMatch(layout, /ScrollProgress/);
 });
 
 test('assistant.json reactions are short plain strings without links or numbers', async () => {
