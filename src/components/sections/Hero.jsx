@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Mail } from 'lucide-react';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
 import Button from '../common/Button';
-import BrandMark from '../common/BrandMark';
+import RRMark from '../common/RRMark';
 import socialData from '../../assets/data/social.json';
 import profileData from '../../assets/data/profile.json';
 import { fadeInUp, staggerContainer } from '../../animations/variants';
@@ -127,7 +127,7 @@ const Hero = ({ profile = DEFAULT_PROFILE }) => {
             <Tick className="-top-px -right-px border-t-2 border-r-2" />
             <Tick className="-bottom-px -left-px border-b-2 border-l-2" />
             <Tick className="-bottom-px -right-px border-b-2 border-r-2" />
-            <BrandMark className="w-3/5 h-3/5" strokeWidth={8} draw />
+            <RRMark className="w-3/5 h-3/5" strokeWidth={8} draw />
           </motion.div>
         </div>
 
