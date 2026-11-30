@@ -5,7 +5,7 @@
       "items": [
         {
           "name": "TypeScript",
-          "description": "Used for the multi-tenant B2B commerce platform at Growmax."
+          "description": "Main language for Growmax admin console and inventory features."
         },
         {
           "name": "Python",
@@ -13,7 +13,7 @@
         },
         {
           "name": "SQL",
-          "description": "HackerRank Gold badge in SQL."
+          "description": "HackerRank Gold badge in SQL, plus PostgreSQL work at Growmax."
         }
       ]
     },
@@ -30,15 +30,15 @@
         },
         {
           "name": "NestJS",
-          "description": "Part of the Growmax multi-tenant B2B commerce platform stack."
+          "description": "Used to build Growmax admin console and inventory features."
         },
         {
           "name": "GraphQL",
-          "description": "Part of the Growmax multi-tenant B2B commerce platform stack."
+          "description": "Used with NestJS and Prisma on Growmax features."
         },
         {
           "name": "Prisma",
-          "description": "Part of the Growmax multi-tenant B2B commerce platform stack."
+          "description": "Used on Growmax features alongside PostgreSQL."
         },
         {
           "name": "FastAPI",
@@ -50,7 +50,7 @@
         },
         {
           "name": "REST APIs",
-          "description": "POST /predict endpoint for road extraction accepting PNG, JPG, and TIFF."
+          "description": "POST /predict endpoint for road extraction, accepting PNG, JPG and TIFF."
         }
       ]
     },
@@ -75,11 +75,11 @@
         },
         {
           "name": "GitHub Actions",
-          "description": "Part of the Growmax deployment pipeline."
+          "description": "Runs in the Growmax deployment pipeline with Docker and Railway."
         },
         {
           "name": "Railway",
-          "description": "Deployment platform for the Growmax platform."
+          "description": "Hosts the Growmax platform deployments."
         },
         {
           "name": "Vercel",
@@ -120,7 +120,7 @@
         },
         {
           "name": "Claude Code",
-          "description": "Agent harnesses used in daily feature work at Growmax."
+          "description": "Used agent harnesses in daily Growmax feature work."
         }
       ]
     },
@@ -133,7 +133,7 @@
         },
         {
           "name": "k6",
-          "description": "Load-tested microservices at high concurrency to find bottlenecks."
+          "description": "Load-tested Growmax microservices to find bottlenecks."
         },
         {
           "name": "Unit, integration, API and E2E testing",

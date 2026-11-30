@@ -11,10 +11,23 @@
         "highlights": [
           "Built admin console and inventory features for a multi-tenant B2B commerce platform in TypeScript (Next.js, NestJS, GraphQL, Prisma); deployed with Docker, GitHub Actions, and Railway.",
           "Implemented login flows, granular permissions, and PostgreSQL Row-Level Security to keep tenant and user data isolated.",
-          "Added multi-provider WhatsApp and Firebase (FCM) push notifications, Redis-backed background jobs, PDF generation, and i18n with multicurrency for multi-region tenants.",
+          "Added multi-provider WhatsApp and Firebase (FCM) push notifications, and Redis-backed background jobs.",
+          "Built PDF generation, and i18n with multicurrency for multi-region tenants.",
           "Wrote MCP (Model Context Protocol) integrations that let Claude search and create quotes and orders, and used Claude Code agent harnesses in daily feature work."
         ],
-        "technologies": ["TypeScript", "Next.js", "NestJS", "GraphQL", "Prisma", "PostgreSQL", "Redis", "Docker", "GitHub Actions", "Railway", "MCP"]
+        "technologies": [
+          "TypeScript",
+          "Next.js",
+          "NestJS",
+          "GraphQL",
+          "Prisma",
+          "PostgreSQL",
+          "Redis",
+          "Docker",
+          "GitHub Actions",
+          "Railway",
+          "MCP"
+        ]
       },
       {
         "title": "Software Quality Assurance Intern",
@@ -24,7 +37,10 @@
           "Turned user stories into unit, integration, API, and E2E test cases, and automated UI regression checks with Playwright across multi-tenant B2B commerce workflows.",
           "Load-tested microservices with k6 at high concurrency to find bottlenecks; moved into engineering after flagging product gaps."
         ],
-        "technologies": ["Playwright", "k6"]
+        "technologies": [
+          "Playwright",
+          "k6"
+        ]
       }
     ]
   },
@@ -41,7 +57,12 @@
           "Built a casting core defect detection pipeline in Python, with OpenCV preprocessing and a CNN classifier, to catch cracks and surface defects before molding.",
           "Ran it as an offline Flask service on the foundry floor, so the QA team could inspect cores without cloud access."
         ],
-        "technologies": ["Python", "OpenCV", "CNN", "Flask"]
+        "technologies": [
+          "Python",
+          "OpenCV",
+          "CNN",
+          "Flask"
+        ]
       }
     ]
   },
@@ -59,7 +80,13 @@
           "Integrated an AI chatbot assistant for real-time customer inquiries and automated ordering flows.",
           "Optimized frontend component structure for responsive design across mobile and desktop devices."
         ],
-        "technologies": ["React.js", "JavaScript", "HTML5", "CSS3", "Responsive Design"]
+        "technologies": [
+          "React.js",
+          "JavaScript",
+          "HTML5",
+          "CSS3",
+          "Responsive Design"
+        ]
       }
     ]
   }
