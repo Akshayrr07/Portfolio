@@ -6,6 +6,7 @@ import MainLayout from '../layouts/MainLayout';
 import Home from '../pages/Home';
 import NotFound from '../pages/NotFound';
 import ErrorBoundary from '../components/common/ErrorBoundary';
+import ScrollManager from '../components/layout/ScrollManager';
 import PageLoader from '../components/common/PageLoader';
 
 const ProjectDetail = lazy(() => import('../pages/ProjectDetail'));
@@ -14,6 +15,7 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
+        <ScrollManager />
         <ThemeProvider>
           <MainLayout>
             <ErrorBoundary>
