@@ -1,13 +1,9 @@
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
-import { useLocation } from 'react-router-dom';
 
 const MAIN_CONTENT_ID = 'main-content';
 
 const MainLayout = ({ children }) => {
-  const location = useLocation();
-  const isHome = location.pathname === '/';
-
   const handleSkipToContent = (event) => {
     event.preventDefault();
     document.getElementById(MAIN_CONTENT_ID)?.focus();
@@ -26,7 +22,7 @@ const MainLayout = ({ children }) => {
       <main id={MAIN_CONTENT_ID} tabIndex={-1} className="flex-1 flex flex-col justify-between focus:outline-none">
         {children}
       </main>
-      {!isHome && <Footer />}
+      <Footer />
     </div>
   );
 };
