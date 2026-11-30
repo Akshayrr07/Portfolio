@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { hoverCard } from '../../animations/variants.jsx';
-import { Code as GithubIcon, ArrowRight, ArrowUpRight, Cpu, Layers, Server, FolderGit2 } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Cpu, Layers, Server, FolderGit2 } from 'lucide-react';
+import { FaGithub as GithubIcon } from 'react-icons/fa6';
 import { Link } from 'react-router-dom';
 
 const getCategoryIcon = (category) => {

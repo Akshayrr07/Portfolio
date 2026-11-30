@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { Code as GithubIcon, User as LinkedinIcon, Mail as MailIcon, ExternalLink as ExternalLinkIcon } from 'lucide-react';
+import { Mail as MailIcon, ExternalLink as ExternalLinkIcon } from 'lucide-react';
+import { FaGithub as GithubIcon, FaLinkedinIn as LinkedinIcon } from 'react-icons/fa6';
 
 const SocialLink = ({ platform, href, label }) => {
   const icons = {
