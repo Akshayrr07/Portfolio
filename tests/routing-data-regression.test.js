@@ -81,7 +81,7 @@ test('social data matches the links consumed by the contact UI', async () => {
 
   assert.deepEqual(
     sorted(Object.keys(socialData)),
-    ['email', 'github', 'leetcode', 'linkedin', 'resume', 'website'],
+    ['email', 'github', 'leetcode', 'linkedin', 'resume', 'resumeThumbnail', 'website'],
   );
   assert.ok(
     socialData.email === null || /^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/.test(socialData.email),

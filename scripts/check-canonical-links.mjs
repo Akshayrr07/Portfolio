@@ -38,11 +38,11 @@ test('social data keys are fixed and every link is an available, non-placeholder
 
   assert.deepEqual(
     Object.keys(social).sort(),
-    ['email', 'github', 'leetcode', 'linkedin', 'resume', 'website'],
+    ['email', 'github', 'leetcode', 'linkedin', 'resume', 'resumeThumbnail', 'website'],
   );
   Object.entries(social).forEach(([key, value]) => {
     // The resume is a PDF hosted from public/, so it is a site-relative path.
-    if (key === 'resume' && typeof value === 'string' && value.startsWith('/')) return;
+    if ((key === 'resume' || key === 'resumeThumbnail') && typeof value === 'string' && value.startsWith('/')) return;
     assertAvailableUrl(value, `social.${key}`);
   });
 });
