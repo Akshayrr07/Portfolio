@@ -14,7 +14,7 @@ const DEFAULT_PROFILE = {
   name: profileData.name.toUpperCase(),
   title: profileData.headline,
   summary: profileData.tagline,
-  availability: profileData.availability,
+  availability: [profileData.availability, profileData.location].filter(Boolean).join(' · '),
   stats: profileData.stats,
   ctas: [
     { label: 'View Projects', href: '/#projects', variant: 'primary' },

@@ -8,7 +8,7 @@
     "Associate Product Engineer Trainee at Growmax, working on the admin console and inventory features of a multi-tenant B2B commerce platform. Recent work includes tenant data isolation with PostgreSQL Row-Level Security, push and WhatsApp notifications, and MCP integrations that let Claude search and create quotes and orders.",
     "Outside the platform work I build AI/ML projects, including a two-stage chest X-ray classifier with Grad-CAM explanations and a road extraction model that reached the Smart India Hackathon finals. I hold a B.Tech in AI and Data Science with a CGPA of 8.7/10."
   ],
-  "location": null,
+  "location": "Tiruppur, Tamil Nadu",
   "highlights": [
     {
       "label": "Multi-tenant B2B platforms",
@@ -25,10 +25,6 @@
     {
       "label": "Playwright and k6 testing",
       "icon": "Zap"
-    },
-    {
-      "label": "Smart India Hackathon finalist",
-      "icon": "Trophy"
     }
   ],
   "stats": [
@@ -60,6 +56,6 @@
   "contact": {
     "heading": "Let's Build Something",
     "headingAccent": "Amazing",
-    "description": "Open to conversations about full-stack or AI/ML engineering roles. Email or LinkedIn is the quickest way to reach me."
+    "description": "Open to full-stack, AI engineering or product roles, on-site, hybrid or remote. Email or LinkedIn is the quickest way to reach me."
   }
 }
