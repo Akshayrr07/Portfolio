@@ -1,7 +1,8 @@
 import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer } from '../animations/variants.jsx';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft as ArrowLeftIcon, Code as GithubIcon, ExternalLink as ExternalLinkIcon } from 'lucide-react';
+import { ArrowLeft as ArrowLeftIcon, ExternalLink as ExternalLinkIcon } from 'lucide-react';
+import { FaGithub as GithubIcon } from 'react-icons/fa6';
 import Button from '../components/common/Button';
 import projectsData from '../assets/data/projects.json';
 
