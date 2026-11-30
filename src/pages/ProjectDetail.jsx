@@ -7,7 +7,7 @@ import { ExternalLink as ExternalLinkIcon } from 'lucide-react';
 import useReveal from '../hooks/useReveal';
 import Button from '../components/common/Button';
 import { Ticks } from '../components/common/Tick';
-import { isLink, normalizeHighlight } from '../components/project/projectFields';
+import { informativeStatus, isLink, normalizeHighlight } from '../components/project/projectFields';
 import projectsData from '../assets/data/projects.json';
 
 // Case-study template. It renders only the fields a project has (role, org,
@@ -24,16 +24,18 @@ const ProjectDetail = () => {
 
   if (!project) {
     return (
+      <div className="w-full px-[var(--space-gutter)]">
       <motion.div
         variants={fadeInUp}
         {...reveal}
-        className="w-full max-w-7xl mx-auto px-[var(--space-gutter)] pt-32 sm:pt-40 pb-24"
+        className="w-full max-w-[1480px] mx-auto pt-32 sm:pt-40 pb-24"
       >
         <h1 className="font-sans font-bold text-heading tracking-tight text-text">Project not found</h1>
         <Button variant="outline" to="/#projects" className="mt-6">
           Back to Projects
         </Button>
       </motion.div>
+      </div>
     );
   }
 
@@ -53,6 +55,9 @@ const ProjectDetail = () => {
     { key: 'period', label: 'Period', value: project.period },
     { key: 'status', label: 'Status', value: project.status },
   ].filter((item) => item.value);
+  // A lone status cell would stretch the full width: show it inline in the header instead.
+  const showMetaGrid = meta.some((item) => item.key !== 'status');
+  const inlineStatus = showMetaGrid ? null : informativeStatus(project.status) ?? null;
 
   // In-page navigation lists only the blocks that exist.
   const toc = [
@@ -64,10 +69,11 @@ const ProjectDetail = () => {
   const hasBody = toc.length > 0;
 
   return (
+    <div className="w-full px-[var(--space-gutter)]">
     <motion.div
       variants={staggerContainer}
       {...reveal}
-      className="w-full max-w-7xl mx-auto px-[var(--space-gutter)] pt-28 sm:pt-36 pb-[var(--space-section)]"
+      className="w-full max-w-[1480px] mx-auto pt-28 sm:pt-36 pb-[var(--space-section)]"
     >
       <motion.div variants={fadeInUp} className="mb-10">
         <Link
@@ -81,7 +87,10 @@ const ProjectDetail = () => {
 
       <motion.header variants={fadeInUp} className="flex flex-col gap-6 max-w-4xl">
         {project.category && (
-          <p className="font-mono text-meta tracking-[0.2em] text-accent-text uppercase">{project.category}</p>
+          <p className="font-mono text-meta tracking-[0.2em] text-accent-text uppercase">
+            {project.category}
+            {inlineStatus && <span className="text-muted">{` · ${inlineStatus}`}</span>}
+          </p>
         )}
         <h1 className="font-sans font-bold text-display tracking-tight text-text break-words">{project.title}</h1>
         {project.description && <p className="text-lead text-muted max-w-3xl">{project.description}</p>}
@@ -115,7 +124,7 @@ const ProjectDetail = () => {
         )}
       </motion.header>
 
-      {meta.length > 0 && (
+      {showMetaGrid && (
         <motion.dl
           variants={fadeInUp}
           className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(11rem,1fr))] border-t border-l border-border"
@@ -140,7 +149,7 @@ const ProjectDetail = () => {
       )}
 
       {hasBody && (
-        <div className="mt-[var(--space-16)] grid lg:grid-cols-[12rem_1fr] gap-x-12 gap-y-8">
+        <div className="mt-[var(--space-12)] sm:mt-[var(--space-16)] grid lg:grid-cols-[12rem_1fr] gap-x-12 gap-y-8">
           {toc.length > 1 && (
             <nav aria-label="On this page" className="hidden lg:block">
               <ul className="sticky top-28 flex flex-col border-l border-border list-none">
@@ -175,7 +184,7 @@ const ProjectDetail = () => {
 
             {bullets.length > 0 && (
               <motion.div variants={fadeInUp} id="highlights" className="scroll-mt-28">
-                <h2 id="highlights-heading" className="font-sans font-bold text-heading tracking-tight text-text mb-6">
+                <h2 id="highlights-heading" className="font-sans font-bold text-lead tracking-tight text-text mb-6">
                   Highlights
                 </h2>
                 <ul className="flex flex-col gap-4 list-none">
@@ -191,7 +200,7 @@ const ProjectDetail = () => {
 
             {stack.length > 0 && (
               <motion.div variants={fadeInUp} id="stack" className="scroll-mt-28">
-                <h2 id="stack-heading" className="font-sans font-bold text-heading tracking-tight text-text mb-6">
+                <h2 id="stack-heading" className="font-sans font-bold text-lead tracking-tight text-text mb-6">
                   Tech Stack
                 </h2>
                 <ul className="flex flex-wrap gap-2 list-none">
@@ -210,6 +219,7 @@ const ProjectDetail = () => {
         </div>
       )}
     </motion.div>
+    </div>
   );
 };
 

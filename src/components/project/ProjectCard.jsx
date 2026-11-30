@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { FaGithub as GithubIcon } from 'react-icons/fa6';
 import { Link } from 'react-router-dom';
 import { fadeInUp } from '../../animations/variants.jsx';
-import { isLink, normalizeHighlight } from './projectFields';
+import { informativeStatus, isLink, isRedundantHighlight, normalizeHighlight } from './projectFields';
 
 // Project card (metrics-first, with a metadata strip).
 //
@@ -20,9 +20,12 @@ const ProjectCard = ({ project, index }) => {
   const demo = [project.links?.demo, project.liveDemo].find(isLink);
   const highlights = (project.highlights ?? []).map(normalizeHighlight).filter(Boolean);
   const metrics = highlights.filter((item) => item.value).slice(0, 3);
-  const bullets = highlights.filter((item) => !item.value).slice(0, 3);
   const outcome =
     project.outcome?.text && project.outcome.verified !== false ? project.outcome.text : null;
+  // Bullets only when they add something the description and outcome do not already say.
+  const bullets = highlights
+    .filter((item) => !item.value && !isRedundantHighlight(item.label, [project.description, outcome]))
+    .slice(0, 2);
   const org = project.org ?? project.organization;
 
   // Metadata strip: only entries that exist, in a fixed order.
@@ -30,7 +33,7 @@ const ProjectCard = ({ project, index }) => {
     { key: 'role', label: 'Role', value: project.role },
     { key: 'org', label: 'Org', value: org },
     { key: 'period', label: 'Period', value: project.period },
-    { key: 'status', label: 'Status', value: project.status },
+    { key: 'status', label: 'Status', value: informativeStatus(project.status) },
   ].filter((item) => item.value);
 
   const visibleStack = stack.slice(0, 4);
@@ -62,7 +65,7 @@ const ProjectCard = ({ project, index }) => {
         </div>
 
         {/* Title is the single stretched link to the detail page */}
-        <h3 className="text-heading font-bold tracking-tight text-text">
+        <h3 className="text-lead font-bold tracking-tight text-text">
           <Link
             to={`/projects/${project.id}`}
             className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:rounded-card group-hover:text-accent-text transition-colors duration-[var(--duration-fast)]"
@@ -89,7 +92,7 @@ const ProjectCard = ({ project, index }) => {
         )}
 
         {project.description && (
-          <p className="text-body text-muted line-clamp-3">{project.description}</p>
+          <p className="text-body text-muted">{project.description}</p>
         )}
 
         {bullets.length > 0 && (
@@ -119,47 +122,45 @@ const ProjectCard = ({ project, index }) => {
         )}
       </div>
 
-      {/* Metadata strip */}
-      {(meta.length > 0 || github || demo) && (
-        <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-border bg-surface-2 px-6 sm:px-7 py-3">
-          {meta.length > 0 && (
-            <dl className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-meta">
-              {meta.map((item) => (
-                <div key={item.key} className="flex gap-1.5">
-                  <dt className="text-muted">{item.label}</dt>
-                  <dd className="text-text">{item.value}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-          {(github || demo) && (
-            <div className="relative z-10 flex items-center gap-2 ml-auto">
-              {github && (
-                <a
-                  href={github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-control text-muted hover:text-text outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  aria-label={`${project.title} on GitHub`}
-                >
-                  <GithubIcon className="w-[18px] h-[18px]" aria-hidden="true" />
-                </a>
-              )}
-              {demo && (
-                <a
-                  href={demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-control text-muted hover:text-text outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  aria-label={`${project.title} live demo`}
-                >
-                  <ArrowUpRight className="w-[18px] h-[18px]" aria-hidden="true" />
-                </a>
-              )}
-            </div>
-          )}
-        </div>
-      )}
+      {/* Metadata strip: always rendered so every card shares one structure and the footers align. */}
+      <div className="flex min-h-[4.25rem] flex-wrap items-center justify-between gap-x-5 gap-y-2 border-t border-border bg-surface-2 px-6 sm:px-7 py-3">
+        {meta.length > 0 && (
+          <dl className="flex flex-wrap gap-x-5 gap-y-1 font-mono text-meta">
+            {meta.map((item) => (
+              <div key={item.key} className="flex gap-1.5">
+                <dt className="text-muted">{item.label}</dt>
+                <dd className="text-text">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {(github || demo) && (
+          <div className="relative z-10 flex items-center gap-2 ml-auto">
+            {github && (
+              <a
+                href={github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-control text-muted hover:text-text outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                aria-label={`${project.title} on GitHub`}
+              >
+                <GithubIcon className="w-[18px] h-[18px]" aria-hidden="true" />
+              </a>
+            )}
+            {demo && (
+              <a
+                href={demo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-11 min-w-11 inline-flex items-center justify-center rounded-control text-muted hover:text-text outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                aria-label={`${project.title} live demo`}
+              >
+                <ArrowUpRight className="w-[18px] h-[18px]" aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        )}
+      </div>
     </motion.article>
   );
 };
