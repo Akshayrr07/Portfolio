@@ -14,10 +14,15 @@ const DEFAULT_BRAND = {
 
 const MOBILE_MENU_TRANSITION_DURATION = 200;
 
+// Section ids on the home page (see pages/Home.jsx), in document order.
+const SECTION_IDS = ['home', 'about', 'experience', 'projects', 'skills', 'achievements', 'contact'];
+
 const Navbar = ({ brand = DEFAULT_BRAND }) => {
   const reduceMotion = useReducedMotion();
   const [isOpen, setIsOpen] = useState(false);
   const menuButtonRef = useRef(null);
+  const navRef = useRef(null);
+  const [activeSection, setActiveSection] = useState('');
   const [pendingSection, setPendingSection] = useState('');
   const location = useLocation();
   const navigate = useNavigate();
@@ -33,9 +38,78 @@ const Navbar = ({ brand = DEFAULT_BRAND }) => {
       }
     };
 
+    // Click or tap outside the nav closes the menu (focus stays where the user put it).
+    const handlePointerDown = (event) => {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setIsOpen(false);
+      }
+    };
+
     document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
   }, [isOpen]);
+
+  // Lock page scroll while the mobile menu is open; compensate the scrollbar so nothing shifts.
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    const previousPadding = root.style.paddingRight;
+    const scrollbar = window.innerWidth - root.clientWidth;
+    root.style.overflow = 'hidden';
+    if (scrollbar > 0) root.style.paddingRight = `${scrollbar}px`;
+    return () => {
+      root.style.overflow = previousOverflow;
+      root.style.paddingRight = previousPadding;
+    };
+  }, [isOpen]);
+
+  // Scroll-spy: on the home page, the section crossing a band near the top of the
+  // viewport is the active link. Falls back to location.hash until it reports.
+  // Home is lazy-loaded, so the sections may not exist yet: retry briefly.
+  const isHomePage = location.pathname === '/';
+  useEffect(() => {
+    if (!isHomePage || typeof IntersectionObserver === 'undefined') return undefined;
+
+    let observer;
+    let attempts = 0;
+    let timer;
+    const start = () => {
+      const targets = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+      if (targets.length === 0 && attempts < 25) {
+        attempts += 1;
+        timer = window.setTimeout(start, 200);
+        return;
+      }
+      observer = new IntersectionObserver(
+        (entries) => {
+          const hit = entries.filter((entry) => entry.isIntersecting).pop();
+          if (hit) setActiveSection(hit.target.id);
+        },
+        { rootMargin: '-35% 0px -60% 0px', threshold: 0 },
+      );
+      targets.forEach((target) => observer.observe(target));
+    };
+    start();
+
+    // The last section can be too short to reach the observer band: the page end means Contact.
+    const handleScroll = () => {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        setActiveSection('contact');
+      }
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.clearTimeout(timer);
+      observer?.disconnect();
+    };
+  }, [isHomePage]);
 
   const navLinks = [
     { path: '/#home', label: 'Home' },
@@ -49,8 +123,8 @@ const Navbar = ({ brand = DEFAULT_BRAND }) => {
 
   const getIsActive = (path) => {
     if (location.pathname !== '/') return false;
-    const hash = location.hash || '#home';
-    return hash === path.replace('/', '');
+    const current = activeSection ? `#${activeSection}` : location.hash || '#home';
+    return current === path.replace('/', '');
   };
 
   const handleMobileSectionClick = (event, path) => {
@@ -77,19 +151,21 @@ const Navbar = ({ brand = DEFAULT_BRAND }) => {
   };
 
   const linkBase =
-    'relative py-1 text-sm font-medium transition-colors duration-[var(--duration-fast)] outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm';
+    'relative py-2 text-sm font-medium transition-colors duration-[var(--duration-fast)] outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm';
 
   return (
     <nav
+      ref={navRef}
       aria-label="Primary"
-      className="fixed inset-x-0 top-0 z-50 border-b border-border bg-bg/95 backdrop-blur-sm"
+      className="fixed inset-x-0 top-0 z-50 border-b border-border bg-bg pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)]"
     >
-      <div className="mx-auto w-full max-w-[1480px] px-[var(--space-gutter)] py-3">
+      <div className="w-full px-[var(--space-gutter)]">
+      <div className="mx-auto w-full max-w-[1480px] py-3">
         <div className="w-full flex items-center justify-between gap-4">
           {/* Brand */}
           <Link
             to="/"
-            className="flex items-center gap-3 group outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-control shrink-0"
+            className="flex min-h-11 items-center gap-3 py-1.5 group outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-control shrink-0"
           >
             <BrandMark className="w-9 h-8 shrink-0" strokeWidth={12} />
             <span className="flex flex-col justify-center">
@@ -110,9 +186,9 @@ const Navbar = ({ brand = DEFAULT_BRAND }) => {
               {navLinks.map((link) => {
                 const isActive = getIsActive(link.path);
                 return (
-                  <a
+                  <Link
                     key={link.path}
-                    href={link.path}
+                    to={link.path}
                     aria-current={isActive ? 'location' : undefined}
                     className={`${linkBase} ${isActive ? 'text-text' : 'text-muted hover:text-text'}`}
                   >
@@ -124,7 +200,7 @@ const Navbar = ({ brand = DEFAULT_BRAND }) => {
                         transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 30 }}
                       />
                     )}
-                  </a>
+                  </Link>
                 );
               })}
             </div>
@@ -164,7 +240,7 @@ const Navbar = ({ brand = DEFAULT_BRAND }) => {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: reduceMotion ? 0 : MOBILE_MENU_TRANSITION_DURATION / 1000, ease: 'easeInOut' }}
-              className="lg:hidden overflow-hidden border-t border-border mt-3 pt-2"
+              className="lg:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-border mt-3 pt-2"
             >
               <div className="py-1 flex flex-col gap-1">
                 {navLinks.map((link) => {
@@ -189,6 +265,7 @@ const Navbar = ({ brand = DEFAULT_BRAND }) => {
             </motion.div>
           )}
         </AnimatePresence>
+      </div>
       </div>
     </nav>
   );

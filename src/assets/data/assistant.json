@@ -3,6 +3,23 @@
   "title": "Portfolio guide",
   "placeholder": "Ask about projects, skills, resume...",
   "inputLabel": "Ask the guide",
+  "reactions": {
+    "greet": "Hi! Ask me anything.",
+    "project": "Nice choice. Open it for the details.",
+    "contact": "Glad you're reaching out.",
+    "theme": "Easy on the eyes.",
+    "bye": "See you soon!",
+    "wake": "Welcome back.",
+    "sections": {
+      "home": "Back at the top.",
+      "about": "A bit of background.",
+      "experience": "Where the work happened.",
+      "projects": "Things that got built.",
+      "skills": "The toolbox.",
+      "achievements": "Awards and learning.",
+      "contact": "Say hello."
+    }
+  },
   "greeting": "Hi, I'm a small guide for {profile.name}'s portfolio. I can point you to the right section. What are you looking for?",
   "fallback": "I don't have an answer for that one. I can help with these topics:",
   "mentionLead": "Here is what the portfolio says about that:",

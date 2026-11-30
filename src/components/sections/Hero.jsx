@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Mail } from 'lucide-react';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
 import Button from '../common/Button';
-import RRMark from '../common/RRMark';
+import ArcReactor from '../common/ArcReactor';
 import socialData from '../../assets/data/social.json';
 import profileData from '../../assets/data/profile.json';
 import { fadeInUp, staggerContainer } from '../../animations/variants';
@@ -36,7 +36,7 @@ const Hero = ({ profile = DEFAULT_PROFILE }) => {
   const motionProps = reduceMotion ? {} : { initial: 'hidden', animate: 'visible' };
 
   return (
-    <section className="w-full min-h-screen flex flex-col justify-center items-center px-[var(--space-gutter)] pt-28 sm:pt-32 pb-12 lg:pb-16">
+    <section className="w-full min-h-svh lg:min-h-[min(100svh,56rem)] flex flex-col justify-center items-center px-[var(--space-gutter)] pt-28 sm:pt-32 pb-12 lg:pb-16">
       <div className="max-w-[1480px] w-full mx-auto">
         <div className="grid lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-16 items-center w-full">
           <motion.div
@@ -117,7 +117,7 @@ const Hero = ({ profile = DEFAULT_PROFILE }) => {
             </motion.div>
           </motion.div>
 
-          {/* Mark panel: spec-frame with corner ticks; the accent stroke draws once */}
+          {/* Reactor panel: spec-frame with corner ticks */}
           <motion.div
             variants={fadeInUp}
             {...motionProps}
@@ -127,12 +127,13 @@ const Hero = ({ profile = DEFAULT_PROFILE }) => {
             <Tick className="-top-px -right-px border-t-2 border-r-2" />
             <Tick className="-bottom-px -left-px border-b-2 border-l-2" />
             <Tick className="-bottom-px -right-px border-b-2 border-r-2" />
-            <RRMark className="w-3/5 h-3/5" strokeWidth={8} draw />
+            <ArcReactor className="w-4/5 h-4/5" />
           </motion.div>
         </div>
 
         {stats.length > 0 && (
           <motion.dl
+            data-bubble-avoid
             variants={fadeInUp}
             {...motionProps}
             className="mt-12 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 border-t border-l border-border"

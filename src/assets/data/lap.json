@@ -1,0 +1,7 @@
+{
+  "lap": "LAP",
+  "start": "START",
+  "finish": "FINISH",
+  "sectorPrefix": "S",
+  "sectors": ["about", "experience", "projects", "skills", "achievements", "contact"]
+}

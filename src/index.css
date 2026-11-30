@@ -31,7 +31,7 @@
   --color-dark-card: #1a1a1a;
 
   /* Type scale (new names, so default Tailwind sizes are untouched) */
-  --text-meta: 0.75rem;
+  --text-meta: 0.8125rem;
   --text-meta--line-height: 1.4;
   --text-body: 1rem;
   --text-body--line-height: 1.7;
@@ -65,6 +65,12 @@
   --duration-base: 250ms;
   --duration-slow: 500ms;
   --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@media (max-width: 639px) {
+  :root {
+    --text-meta: 0.875rem;
+  }
 }
 
 .dark {
@@ -116,28 +122,204 @@
   }
 }
 
-@layer components {
-  .glass {
-    background: rgba(255, 255, 255, 0.05);
 
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
-
-    border-width: 1px;
-    border-style: solid;
-    border-color: rgba(255, 255, 255, 0.12);
-
-    transition:
-      background 0.3s ease,
-      border-color 0.3s ease,
-      box-shadow 0.3s ease;
-  }
-
-  body.light .glass {
-    background: rgba(255, 255, 255, 0.9);
-
-    border-color: rgba(0, 0, 0, 0.12);
-
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+/* Guide agent ("Bit"). Token colours only; no gradients or glow. */
+.agent-face {
+  overflow: visible;
+}
+.agent-head {
+  transform-origin: 32px 56px;
+  transform: rotate(calc(var(--tilt, 0) * 1deg));
+  transition: transform 120ms ease-out;
+}
+.agent-pupil {
+  transform-box: fill-box;
+  transform: translate(calc(var(--gx, 0) * 1px), calc(var(--gy, 0) * 1px));
+  transition: transform 90ms ease-out;
+}
+.agent-eyes {
+  transform-origin: 32px 31px;
+  transition: transform 120ms ease-out;
+}
+.agent-eyes-wide {
+  transform: scale(1.1);
+}
+.agent-lid {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+  transition: transform 80ms ease-out;
+}
+.agent-face.is-blinking .agent-lid {
+  transform: scaleY(1);
+}
+.agent-sleepy .agent-lid {
+  transform: scaleY(0.6);
+}
+.agent-sleepy .agent-pupil {
+  transform: translate(0, 1.5px);
+}
+.agent-sleepy .agent-dot {
+  opacity: 0.35;
+}
+.agent-waving .agent-dot {
+  animation: agent-pulse 600ms ease-out 1;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.agent-hand {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: agent-wave 1200ms ease-in-out 1;
+}
+.agent-bubble {
+  animation: agent-bubble-in 160ms ease-out;
+}
+@keyframes agent-pulse {
+  50% {
+    transform: scale(1.5);
   }
 }
+@keyframes agent-wave {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  17%,
+  50%,
+  83% {
+    transform: rotate(18deg);
+  }
+  33%,
+  67% {
+    transform: rotate(-18deg);
+  }
+}
+@keyframes agent-bubble-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Magnetic primary buttons: fine pointers only, never with reduced motion. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .agent-magnetic.agent-magnetic {
+    transform: translate(calc(var(--mx, 0) * 1px), calc(var(--my, 0) * 1px));
+    transition:
+      transform 180ms ease-out,
+      opacity var(--duration-base),
+      border-color var(--duration-base),
+      background-color var(--duration-base);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-pupil,
+  .agent-lid,
+  .agent-hand,
+  .agent-head,
+  .agent-eyes,
+  .agent-dot,
+  .agent-bubble {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ===== Lap track (telemetry lap scroll animation) ===== */
+:root {
+  --track: #e3e3e3;
+}
+.dark {
+  --track: #1f1f1f;
+}
+.lap-root {
+  pointer-events: none;
+}
+.lap-box,
+.lap-hud {
+  position: fixed;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-standard);
+}
+.lap-root[data-on='true'] .lap-box,
+.lap-root[data-on='true'] .lap-hud {
+  opacity: var(--lap-on, 1);
+}
+.lap-box {
+  z-index: 0;
+}
+.lap-box-desktop {
+  top: 108px;
+  bottom: 96px;
+  right: 8px;
+  width: min(28vw, 360px);
+}
+.lap-box-tablet {
+  top: 108px;
+  bottom: 96px;
+  right: 6px;
+  width: 18vw;
+}
+.lap-box-mobile {
+  top: 112px;
+  bottom: 96px;
+  right: 5px;
+  width: 12px;
+  /* Sits in the gutter, close to body text on phones: keep it faint. */
+  --lap-on: 0.55;
+}
+.lap-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.lap-road {
+  fill: none;
+  stroke: var(--track);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lap-trail {
+  fill: none;
+  stroke: var(--color-accent-text);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+}
+.lap-trail.lap-flash {
+  animation: lap-flash 600ms var(--ease-standard) 1;
+}
+@keyframes lap-flash {
+  0% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.lap-hud {
+  z-index: 2;
+  top: 76px;
+  right: var(--space-gutter);
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: var(--text-meta);
+  letter-spacing: 0.05em;
+  color: var(--color-muted);
+  background: color-mix(in srgb, var(--color-bg) 85%, transparent);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+}
+@media (max-width: 639px) {
+  /* Tuck the chip under the nav so it clears section headings (scroll-padding is 6rem). */
+  .lap-hud {
+    top: 71px;
+    padding: 0 6px;
+    line-height: 1.5;
+  }
+}
+/* ===== end lap track ===== */
