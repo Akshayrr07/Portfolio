@@ -33,7 +33,7 @@ const Home = () => {
         <EducationSection />
         <CertificationsSection />
       </section>
-      <section id="contact" aria-label="Contact" className="home-section relative z-[1]">
+      <section id="contact" aria-label="Contact" className="home-section relative z-[1] pb-24">
         <ContactSection />
       </section>
     </div>

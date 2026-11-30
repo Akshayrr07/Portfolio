@@ -8,7 +8,7 @@ const NotFound = () => {
       initial="hidden"
       animate="visible"
       variants={fadeInUp}
-      className="container mx-auto flex min-h-screen flex-col items-center justify-center px-4 py-32 text-center"
+      className="container mx-auto flex min-h-svh flex-col items-center justify-center px-4 py-32 text-center"
       aria-labelledby="not-found-title"
     >
       <p className="font-mono text-meta tracking-[0.2em] text-accent-text">404</p>

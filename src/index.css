@@ -31,7 +31,7 @@
   --color-dark-card: #1a1a1a;
 
   /* Type scale (new names, so default Tailwind sizes are untouched) */
-  --text-meta: 0.75rem;
+  --text-meta: 0.8125rem;
   --text-meta--line-height: 1.4;
   --text-body: 1rem;
   --text-body--line-height: 1.7;
@@ -65,6 +65,12 @@
   --duration-base: 250ms;
   --duration-slow: 500ms;
   --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@media (max-width: 639px) {
+  :root {
+    --text-meta: 0.875rem;
+  }
 }
 
 .dark {
@@ -239,7 +245,7 @@
 }
 .lap-root[data-on='true'] .lap-box,
 .lap-root[data-on='true'] .lap-hud {
-  opacity: 1;
+  opacity: var(--lap-on, 1);
 }
 .lap-box {
   z-index: 0;
@@ -261,6 +267,8 @@
   bottom: 96px;
   right: 5px;
   width: 12px;
+  /* Sits in the gutter, close to body text on phones: keep it faint. */
+  --lap-on: 0.55;
 }
 .lap-svg {
   width: 100%;
@@ -305,5 +313,13 @@
   background: color-mix(in srgb, var(--color-bg) 85%, transparent);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
+}
+@media (max-width: 639px) {
+  /* Tuck the chip under the nav so it clears section headings (scroll-padding is 6rem). */
+  .lap-hud {
+    top: 71px;
+    padding: 0 6px;
+    line-height: 1.5;
+  }
 }
 /* ===== end lap track ===== */

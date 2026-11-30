@@ -53,6 +53,21 @@ const Navbar = ({ brand = DEFAULT_BRAND }) => {
     };
   }, [isOpen]);
 
+  // Lock page scroll while the mobile menu is open; compensate the scrollbar so nothing shifts.
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    const previousPadding = root.style.paddingRight;
+    const scrollbar = window.innerWidth - root.clientWidth;
+    root.style.overflow = 'hidden';
+    if (scrollbar > 0) root.style.paddingRight = `${scrollbar}px`;
+    return () => {
+      root.style.overflow = previousOverflow;
+      root.style.paddingRight = previousPadding;
+    };
+  }, [isOpen]);
+
   // Scroll-spy: on the home page, the section crossing a band near the top of the
   // viewport is the active link. Falls back to location.hash until it reports.
   // Home is lazy-loaded, so the sections may not exist yet: retry briefly.
@@ -136,13 +151,13 @@ const Navbar = ({ brand = DEFAULT_BRAND }) => {
   };
 
   const linkBase =
-    'relative py-1 text-sm font-medium transition-colors duration-[var(--duration-fast)] outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm';
+    'relative py-2 text-sm font-medium transition-colors duration-[var(--duration-fast)] outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm';
 
   return (
     <nav
       ref={navRef}
       aria-label="Primary"
-      className="fixed inset-x-0 top-0 z-50 border-b border-border bg-bg"
+      className="fixed inset-x-0 top-0 z-50 border-b border-border bg-bg pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)]"
     >
       <div className="w-full px-[var(--space-gutter)]">
       <div className="mx-auto w-full max-w-[1480px] py-3">
@@ -150,7 +165,7 @@ const Navbar = ({ brand = DEFAULT_BRAND }) => {
           {/* Brand */}
           <Link
             to="/"
-            className="flex items-center gap-3 group outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-control shrink-0"
+            className="flex min-h-11 items-center gap-3 py-1.5 group outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-control shrink-0"
           >
             <BrandMark className="w-9 h-8 shrink-0" strokeWidth={12} />
             <span className="flex flex-col justify-center">
@@ -171,9 +186,9 @@ const Navbar = ({ brand = DEFAULT_BRAND }) => {
               {navLinks.map((link) => {
                 const isActive = getIsActive(link.path);
                 return (
-                  <a
+                  <Link
                     key={link.path}
-                    href={link.path}
+                    to={link.path}
                     aria-current={isActive ? 'location' : undefined}
                     className={`${linkBase} ${isActive ? 'text-text' : 'text-muted hover:text-text'}`}
                   >
@@ -185,7 +200,7 @@ const Navbar = ({ brand = DEFAULT_BRAND }) => {
                         transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 30 }}
                       />
                     )}
-                  </a>
+                  </Link>
                 );
               })}
             </div>
@@ -225,7 +240,7 @@ const Navbar = ({ brand = DEFAULT_BRAND }) => {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: reduceMotion ? 0 : MOBILE_MENU_TRANSITION_DURATION / 1000, ease: 'easeInOut' }}
-              className="lg:hidden overflow-hidden border-t border-border mt-3 pt-2"
+              className="lg:hidden max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-border mt-3 pt-2"
             >
               <div className="py-1 flex flex-col gap-1">
                 {navLinks.map((link) => {
