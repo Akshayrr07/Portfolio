@@ -24,7 +24,7 @@ const About = () => {
         {profile.photo && (
           <motion.figure
             variants={fadeInUp}
-            className="lg:col-span-4 relative w-full max-w-xs mx-auto lg:mx-0 lg:max-w-none rounded-card border border-border bg-surface overflow-hidden aspect-[4/5] flex items-end justify-center"
+            className="lg:col-span-4 relative w-full max-w-xs mx-auto lg:mx-0 lg:max-w-none rounded-card border border-border bg-surface overflow-hidden aspect-[4/5]"
           >
             <Ticks />
             <img
@@ -34,7 +34,7 @@ const About = () => {
               height={profile.photo.height}
               loading="lazy"
               decoding="async"
-              className="h-full w-auto max-w-full object-contain object-bottom"
+              className="h-full w-full object-cover object-top"
             />
           </motion.figure>
         )}
