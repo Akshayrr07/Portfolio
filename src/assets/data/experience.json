@@ -1,42 +1,93 @@
 [
   {
-    "id": 1,
-    "title": "Project Developer Intern",
-    "company": "Barani Ferrocast Pvt. Ltd.",
-    "location": "Coimbatore, TN",
-    "dateRange": "Jun 2025 – Aug 2025",
-    "type": "Internship",
-    "highlights": [
-      "Developed a computer vision-based anomaly detection system for industrial casting core quality assurance.",
-      "Engineered CNN models with Python & OpenCV to automate real-time defect identification.",
-      "Deployed a local inspection pipeline using Flask, reducing manual QA effort by 40%."
-    ],
-    "technologies": [
-      "Python",
-      "OpenCV",
-      "CNN",
-      "Flask",
-      "Computer Vision"
+    "id": "growmax",
+    "company": "Growmax",
+    "location": "Chennai, India",
+    "roles": [
+      {
+        "title": "Associate Product Engineer Trainee",
+        "dateRange": "Jul 2026 – Present",
+        "type": null,
+        "highlights": [
+          "Built admin console and inventory features for a multi-tenant B2B commerce platform in TypeScript (Next.js, NestJS, GraphQL, Prisma); deployed with Docker, GitHub Actions, and Railway.",
+          "Implemented login flows, granular permissions, and PostgreSQL Row-Level Security to keep tenant and user data isolated.",
+          "Added multi-provider WhatsApp and Firebase (FCM) push notifications, and Redis-backed background jobs.",
+          "Built PDF generation, and i18n with multicurrency for multi-region tenants.",
+          "Wrote MCP (Model Context Protocol) integrations that let Claude search and create quotes and orders, and used Claude Code agent harnesses in daily feature work."
+        ],
+        "technologies": [
+          "TypeScript",
+          "Next.js",
+          "NestJS",
+          "GraphQL",
+          "Prisma",
+          "PostgreSQL",
+          "Redis",
+          "Docker",
+          "GitHub Actions",
+          "Railway",
+          "MCP"
+        ]
+      },
+      {
+        "title": "Software Quality Assurance Intern",
+        "dateRange": "Jun 2026",
+        "type": "Internship",
+        "highlights": [
+          "Turned user stories into unit, integration, API, and E2E test cases, and automated UI regression checks with Playwright across multi-tenant B2B commerce workflows.",
+          "Load-tested microservices with k6 at high concurrency to find bottlenecks; moved into engineering after flagging product gaps."
+        ],
+        "technologies": [
+          "Playwright",
+          "k6"
+        ]
+      }
     ]
   },
   {
-    "id": 2,
-    "title": "Web Developer Intern",
+    "id": "barani-hydraulics",
+    "company": "Barani Hydraulics Private Limited",
+    "location": "Coimbatore, India",
+    "roles": [
+      {
+        "title": "Project Developer Intern",
+        "dateRange": "Jan 2025",
+        "type": "Internship",
+        "highlights": [
+          "Built a casting core defect detection pipeline in Python, with OpenCV preprocessing and a CNN classifier, to catch cracks and surface defects before molding.",
+          "Ran it as an offline Flask service on the foundry floor, so the QA team could inspect cores without cloud access."
+        ],
+        "technologies": [
+          "Python",
+          "OpenCV",
+          "CNN",
+          "Flask"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "altursity",
     "company": "Altursity Tech Solutions",
     "location": "Chennai, TN",
-    "dateRange": "Dec 2024 – Feb 2025",
-    "type": "Internship",
-    "highlights": [
-      "Built a responsive coffee shop web application using React.js and dynamic UI components.",
-      "Integrated an AI chatbot assistant for real-time customer inquiries and automated ordering flows.",
-      "Optimized frontend component structure for responsive design across mobile and desktop devices."
-    ],
-    "technologies": [
-      "React.js",
-      "JavaScript",
-      "HTML5",
-      "CSS3",
-      "Responsive Design"
+    "roles": [
+      {
+        "title": "Web Developer Intern",
+        "dateRange": "Dec 2024 – Feb 2025",
+        "type": "Internship",
+        "highlights": [
+          "Built a responsive coffee shop web application using React.js and dynamic UI components.",
+          "Integrated an AI chatbot assistant for real-time customer inquiries and automated ordering flows.",
+          "Optimized frontend component structure for responsive design across mobile and desktop devices."
+        ],
+        "technologies": [
+          "React.js",
+          "JavaScript",
+          "HTML5",
+          "CSS3",
+          "Responsive Design"
+        ]
+      }
     ]
   }
 ]

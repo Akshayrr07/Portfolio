@@ -61,14 +61,14 @@ test('project data provides unique route-safe ids and supported link values', as
       `project id must be a single URL path segment: ${project.id}`,
     );
     assert.equal(
-      isRenderableExternalLink(project.github),
+      isRenderableExternalLink(project.links?.github),
       true,
-      `project github must be a valid URL, null, or the explicit '#' sentinel: ${project.id}`,
+      `project links.github must be a valid URL, null, or the explicit '#' sentinel: ${project.id}`,
     );
     assert.equal(
-      isRenderableExternalLink(project.liveDemo),
+      isRenderableExternalLink(project.links?.demo),
       true,
-      `project liveDemo must be a valid URL, null, or the explicit '#' sentinel: ${project.id}`,
+      `project links.demo must be a valid URL, null, or the explicit '#' sentinel: ${project.id}`,
     );
   }
 });
@@ -79,11 +79,14 @@ test('social data matches the links consumed by the contact UI', async () => {
     readSource('../src/components/sections/Contact.jsx'),
   ]);
 
-  assert.deepEqual(sorted(Object.keys(socialData)), ['email', 'github', 'linkedin', 'portfolio', 'twitter']);
+  assert.deepEqual(
+    sorted(Object.keys(socialData)),
+    ['email', 'github', 'leetcode', 'linkedin', 'resume', 'resumeThumbnail', 'website'],
+  );
   assert.ok(
     socialData.email === null || /^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/.test(socialData.email),
   );
-  for (const field of ['github', 'linkedin', 'portfolio', 'twitter']) {
+  for (const field of ['github', 'leetcode', 'linkedin', 'website']) {
     assert.equal(
       isRenderableExternalLink(socialData[field]),
       true,
@@ -91,7 +94,7 @@ test('social data matches the links consumed by the contact UI', async () => {
     );
   }
 
-  for (const field of ['email', 'github', 'linkedin']) {
+  for (const field of ['email', 'github', 'leetcode', 'linkedin', 'resume']) {
     assert.match(
       contactSource,
       new RegExp(`socialData\\.${field}\\b`),
@@ -115,3 +118,37 @@ function isRenderableExternalLink(value) {
     return false;
   }
 }
+
+test('theme defines semantic tokens for both light and dark', async () => {
+  const css = await readSource('../src/index.css');
+  const dark = css.slice(css.indexOf('.dark {'));
+  const tokens = ['bg', 'surface', 'text', 'muted', 'border', 'primary', 'accent-text', 'ring'];
+
+  for (const name of tokens) {
+    assert.match(css, new RegExp(`--color-${name}:`), `missing light token --color-${name}`);
+    assert.match(dark, new RegExp(`--color-${name}:`), `missing dark token --color-${name}`);
+  }
+  for (const name of ['--color-accent:', '--text-display:', '--radius-card:', '--duration-base:', '--ease-standard:']) {
+    assert.ok(css.includes(name), `missing token ${name}`);
+  }
+});
+
+test('hero renders its slots from a profile prop and hides empty ones', async () => {
+  const source = await readSource('../src/components/sections/Hero.jsx');
+
+  assert.match(source, /const Hero = \(\{ profile = DEFAULT_PROFILE \}\)/);
+  assert.match(source, /stats\.length > 0/);
+  assert.match(source, /ctas\.map\(/);
+  assert.match(source, /useReducedMotion\(\)/);
+});
+
+test('project card hides optional fields instead of inventing them', async () => {
+  const source = await readSource('../src/components/project/ProjectCard.jsx');
+
+  for (const field of ['project.role', 'project.period', 'project.highlights', 'project.outcome', 'project.stack', 'project.links']) {
+    assert.ok(source.includes(field), `ProjectCard should read optional ${field}`);
+  }
+  assert.match(source, /project\.techStack/);
+  assert.match(source, /outcome\.verified !== false/);
+  assert.match(source, /metrics\.length > 0/);
+});

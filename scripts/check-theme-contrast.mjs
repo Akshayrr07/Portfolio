@@ -28,22 +28,50 @@ const token = (name, scope = css) => {
   return match[1];
 };
 
-const darkToken = token('color-accent-text', css.slice(css.indexOf('.dark {')));
-const lightToken = token('color-accent-text');
-const decorativeAccent = token('color-accent');
+// Light tokens live in the `@theme` block; dark overrides live in `.dark`.
+const darkScope = css.slice(css.indexOf('.dark {'));
+const lightScope = css.slice(0, css.indexOf('.dark {'));
+const themes = {
+  light: (name) => token(name, lightScope),
+  // Tokens not overridden in `.dark` inherit their light value.
+  dark: (name) => (new RegExp(`--${name}:`).test(darkScope) ? token(name, darkScope) : token(name, lightScope)),
+};
 
-assert.equal(decorativeAccent.toLowerCase(), '#25d366', 'Decorative accent identity must remain #25D366');
-const lightContrast = contrastRatio(lightToken, '#f5f5f5');
-const darkContrast = contrastRatio(darkToken, '#0b0b0b');
-assert.ok(
-  lightContrast >= 4.5,
-  `Light text accent ${lightToken} must have 4.5:1 contrast on #f5f5f5`,
+assert.equal(
+  token('color-accent').toLowerCase(),
+  '#25d366',
+  'Decorative accent identity must remain #25D366 (owner decision O5 pending)',
 );
-assert.ok(
-  darkContrast >= 4.5,
-  `Dark text accent ${darkToken} must have 4.5:1 contrast on #0b0b0b`,
-);
+
+// [foreground, background, minimum ratio, why]
+const pairs = [
+  ['color-text', 'color-bg', 4.5, 'body text'],
+  ['color-text', 'color-surface', 4.5, 'text on cards'],
+  ['color-muted', 'color-bg', 4.5, 'muted text'],
+  ['color-muted', 'color-surface', 4.5, 'muted text on cards'],
+  ['color-muted', 'color-surface-2', 4.5, 'muted text on raised surface'],
+  ['color-text', 'color-surface-2', 4.5, 'text on raised surface'],
+  ['color-accent-text', 'color-bg', 4.5, 'accent text'],
+  ['color-accent-text', 'color-surface', 4.5, 'accent text on cards'],
+  ['color-primary-ink', 'color-primary', 4.5, 'primary button label'],
+  ['color-accent-ink', 'color-accent', 4.5, 'text on accent fill'],
+  ['color-ring', 'color-bg', 3, 'focus ring (non-text)'],
+  ['color-ring', 'color-surface', 3, 'focus ring on cards (non-text)'],
+  ['color-border-strong', 'color-bg', 3, 'control borders (non-text)'],
+];
+
+const summary = [];
+for (const [mode, read] of Object.entries(themes)) {
+  for (const [fg, bg, minimum, why] of pairs) {
+    const ratio = contrastRatio(read(fg), read(bg));
+    assert.ok(
+      ratio >= minimum,
+      `${mode}: ${fg} ${read(fg)} on ${bg} ${read(bg)} (${why}) is ${ratio.toFixed(2)}:1, needs ${minimum}:1`,
+    );
+    if (fg === 'color-accent-text' && bg === 'color-bg') summary.push(`${mode} accent text ${ratio.toFixed(2)}:1`);
+  }
+}
 assert.match(toggle, /aria-label=\{isDark\s*\?\s*['"]Switch to light theme['"]\s*:\s*['"]Switch to dark theme['"]\}/);
 assert.match(toggle, /aria-pressed=\{isDark\}/);
 
-console.log(`Theme contrast check passed: ${lightToken} on #f5f5f5 (${lightContrast.toFixed(2)}:1), ${darkToken} on #0b0b0b (${darkContrast.toFixed(2)}:1)`);
+console.log(`Theme contrast check passed: ${pairs.length * 2} token pairs (${summary.join(', ')})`);

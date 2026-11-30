@@ -1,26 +1,145 @@
 {
-  "frontend": [
-    { "name": "HTML5", "level": 90 },
-    { "name": "CSS3", "level": 85 },
-    { "name": "JavaScript", "level": 85 },
-    { "name": "ReactJS", "level": 80 },
-    { "name": "TailwindCSS", "level": 75 }
-  ],
-  "backend": [
-    { "name": "NodeJS", "level": 75 },
-    { "name": "Express", "level": 70 },
-    { "name": "Python", "level": 80 }
-  ],
-  "tools": [
-    { "name": "Git", "level": 85 },
-    { "name": "GitHub", "level": 85 },
-    { "name": "Docker", "level": 60 },
-    { "name": "AWS", "level": 50 }
-  ],
-  "ai_ml": [
-    { "name": "TensorFlow", "level": 70 },
-    { "name": "Keras", "level": 70 },
-    { "name": "OpenCV", "level": 65 },
-    { "name": "Machine Learning", "level": 75 }
+  "groups": [
+    {
+      "name": "Languages",
+      "items": [
+        {
+          "name": "TypeScript",
+          "description": "Main language for Growmax admin console and inventory features."
+        },
+        {
+          "name": "Python",
+          "description": "Casting defect detection at Barani Hydraulics and the PyTorch projects."
+        },
+        {
+          "name": "SQL",
+          "description": "HackerRank Gold badge in SQL, plus PostgreSQL work at Growmax."
+        }
+      ]
+    },
+    {
+      "name": "Frameworks",
+      "items": [
+        {
+          "name": "Next.js",
+          "description": "Growmax admin console and the Grad-CAM frontend for pneumonia detection."
+        },
+        {
+          "name": "React",
+          "description": "Frontend for the road extraction app, deployed on Vercel."
+        },
+        {
+          "name": "NestJS",
+          "description": "Used to build Growmax admin console and inventory features."
+        },
+        {
+          "name": "GraphQL",
+          "description": "Used with NestJS and Prisma on Growmax features."
+        },
+        {
+          "name": "Prisma",
+          "description": "Used on Growmax features alongside PostgreSQL."
+        },
+        {
+          "name": "FastAPI",
+          "description": "Dockerized backend serving the PyTorch pneumonia models."
+        },
+        {
+          "name": "Flask",
+          "description": "Offline inspection service at Barani Hydraulics and the road extraction API."
+        },
+        {
+          "name": "REST APIs",
+          "description": "POST /predict endpoint for road extraction, accepting PNG, JPG and TIFF."
+        }
+      ]
+    },
+    {
+      "name": "Data & Infra",
+      "items": [
+        {
+          "name": "PostgreSQL (RLS)",
+          "description": "Row-Level Security keeps tenant and user data isolated at Growmax."
+        },
+        {
+          "name": "Redis",
+          "description": "Backs background jobs at Growmax."
+        },
+        {
+          "name": "Firebase (FCM)",
+          "description": "Push notifications at Growmax, alongside multi-provider WhatsApp."
+        },
+        {
+          "name": "Docker",
+          "description": "Used for Growmax deployments and the pneumonia detection backend."
+        },
+        {
+          "name": "GitHub Actions",
+          "description": "Runs in the Growmax deployment pipeline with Docker and Railway."
+        },
+        {
+          "name": "Railway",
+          "description": "Hosts the Growmax platform deployments."
+        },
+        {
+          "name": "Vercel",
+          "description": "Hosts the road extraction React frontend."
+        },
+        {
+          "name": "Render",
+          "description": "Hosts the road extraction Flask and Gunicorn API."
+        }
+      ]
+    },
+    {
+      "name": "AI/ML",
+      "items": [
+        {
+          "name": "PyTorch",
+          "description": "Two-stage pneumonia classifier and the road segmentation model."
+        },
+        {
+          "name": "OpenCV",
+          "description": "Preprocessing for casting defect detection and chest X-rays."
+        },
+        {
+          "name": "CNNs",
+          "description": "Casting defect classifier at Barani Hydraulics and chest X-ray classification."
+        },
+        {
+          "name": "U-Net",
+          "description": "ResNet34-encoder U-Net trained on BCE + Dice loss to segment roads."
+        },
+        {
+          "name": "Grad-CAM",
+          "description": "Heatmaps of the lung regions behind each pneumonia prediction."
+        },
+        {
+          "name": "MCP",
+          "description": "Integrations that let Claude search and create quotes and orders at Growmax."
+        },
+        {
+          "name": "Claude Code",
+          "description": "Used agent harnesses in daily Growmax feature work."
+        }
+      ]
+    },
+    {
+      "name": "Testing",
+      "items": [
+        {
+          "name": "Playwright",
+          "description": "Automated UI regression checks across multi-tenant B2B commerce workflows."
+        },
+        {
+          "name": "k6",
+          "description": "Load-tested Growmax microservices to find bottlenecks."
+        },
+        {
+          "name": "Unit, integration, API and E2E testing",
+          "description": "Turned user stories into test cases during the SQA internship at Growmax."
+        }
+      ]
+    }
   ]
 }

@@ -36,16 +36,23 @@ const assertAvailableUrl = (value, path) => {
 test('social data keys are fixed and every link is an available, non-placeholder URL or null', async () => {
   const social = await readJson('src/assets/data/social.json');
 
-  assert.deepEqual(Object.keys(social).sort(), ['email', 'github', 'linkedin', 'portfolio', 'twitter']);
-  Object.entries(social).forEach(([key, value]) => assertAvailableUrl(value, `social.${key}`));
+  assert.deepEqual(
+    Object.keys(social).sort(),
+    ['email', 'github', 'leetcode', 'linkedin', 'resume', 'resumeThumbnail', 'website'],
+  );
+  Object.entries(social).forEach(([key, value]) => {
+    // The resume is a PDF hosted from public/, so it is a site-relative path.
+    if ((key === 'resume' || key === 'resumeThumbnail') && typeof value === 'string' && value.startsWith('/')) return;
+    assertAvailableUrl(value, `social.${key}`);
+  });
 });
 
 test('project data uses only known canonical or unavailable links', async () => {
   const projects = await readJson('src/assets/data/projects.json');
 
   projects.forEach((project) => {
-    assertAvailableUrl(project.github, `projects.${project.id}.github`);
-    assertAvailableUrl(project.liveDemo, `projects.${project.id}.liveDemo`);
+    assertAvailableUrl(project.links?.github, `projects.${project.id}.links.github`);
+    assertAvailableUrl(project.links?.demo, `projects.${project.id}.links.demo`);
   });
 });
 
@@ -87,6 +94,10 @@ test('external links open safely while mailto links stay in context', async () =
   }
 
   assert.doesNotMatch(hero, /href="mailto:[^"]+"[^>]*target="_blank"/);
-  assert.match(projectDetail, /\{project\.github && \(/);
-  assert.match(projectDetail, /\{project\.liveDemo && \(/);
+  // Links are resolved through isLink (null, empty and '#' are hidden), then gated.
+  assert.match(projectDetail, /project\.links\?\.github/);
+  assert.match(projectDetail, /project\.links\?\.demo/);
+  assert.match(projectDetail, /\{github && \(/);
+  assert.match(projectDetail, /\{demo && \(/);
+  assert.match(projectDetail, /rel="noopener noreferrer"/);
 });
