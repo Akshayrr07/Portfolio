@@ -54,3 +54,40 @@ test('robots.txt allows crawling and points to the sitemap, which lists the site
   assert.match(robots, new RegExp(`Sitemap: ${SITE_URL}sitemap\\.xml`));
   assert.match(sitemap, new RegExp(`<loc>${SITE_URL}</loc>`));
 });
+
+test('share metadata points to an image that exists in public/', async () => {
+  const html = await readSource('../index.html');
+  for (const re of [/property="og:image" content="([^"]+)"/, /name="twitter:image" content="([^"]+)"/]) {
+    const url = html.match(re)?.[1];
+    assert.ok(url?.startsWith(SITE_URL), `${re} must be an absolute URL on ${SITE_URL}`);
+    await readFile(new URL(`../public/${url.slice(SITE_URL.length)}`, import.meta.url));
+  }
+});
+
+test('sitemap lists every project detail route', async () => {
+  const [sitemap, projects] = await Promise.all([
+    readSource('../public/sitemap.xml'),
+    readSource('../src/assets/data/projects.json').then(JSON.parse),
+  ]);
+  for (const { id } of projects) {
+    assert.match(sitemap, new RegExp(`<loc>${SITE_URL}projects/${id}</loc>`), id);
+  }
+});
+
+test('public/_headers sets security headers and immutable caching for hashed assets', async () => {
+  const headers = await readSource('../public/_headers');
+  for (const h of ['X-Content-Type-Options: nosniff', 'X-Frame-Options: DENY', 'Referrer-Policy:', 'Strict-Transport-Security:', 'Content-Security-Policy:', 'frame-ancestors']) {
+    assert.ok(headers.includes(h), h);
+  }
+  assert.match(headers, /\/assets\/\*\n\s+Cache-Control: public, max-age=31536000, immutable/);
+});
+
+test('every file referenced from index.html and social data exists in public/', async () => {
+  const [html, social] = await Promise.all([
+    readSource('../index.html'),
+    readSource('../src/assets/data/social.json').then(JSON.parse),
+  ]);
+  const refs = [...html.matchAll(/href="(\/[^"]+\.(?:svg|jpg|png))"/g)].map((m) => m[1]);
+  refs.push(social.resume, social.resumeThumbnail);
+  for (const ref of refs) await readFile(new URL(`../public${ref}`, import.meta.url));
+});
