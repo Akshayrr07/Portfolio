@@ -37,11 +37,8 @@ const themes = {
   dark: (name) => (new RegExp(`--${name}:`).test(darkScope) ? token(name, darkScope) : token(name, lightScope)),
 };
 
-assert.equal(
-  token('color-accent').toLowerCase(),
-  '#25d366',
-  'Decorative accent identity must remain #25D366 (owner decision O5 pending)',
-);
+assert.equal(token('color-accent', lightScope).toLowerCase(), '#1d4ed8', 'Light accent must be editorial cobalt #1D4ED8');
+assert.equal(token('color-accent', darkScope).toLowerCase(), '#7aa2ff', 'Dark accent must be cobalt #7AA2FF');
 
 // [foreground, background, minimum ratio, why]
 const pairs = [
