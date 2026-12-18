@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Mail } from 'lucide-react';
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
 import Button from '../common/Button';
-import ArcReactor from '../common/ArcReactor';
+import HeroCenterpiece from '../common/HeroCenterpiece';
 import socialData from '../../assets/data/social.json';
 import profileData from '../../assets/data/profile.json';
 import { fadeInUp, staggerContainer } from '../../animations/variants';
@@ -11,7 +11,7 @@ import { fadeInUp, staggerContainer } from '../../animations/variants';
 // defaults are read from profile.json, and `profile` can override them:
 //   { name, title, summary, availability, stats: [{ value, label }], ctas: [{ label, href, variant }] }
 const DEFAULT_PROFILE = {
-  name: profileData.name.toUpperCase(),
+  name: profileData.name,
   title: profileData.headline,
   summary: profileData.tagline,
   availability: [profileData.availability, profileData.location].filter(Boolean).join(' · '),
@@ -24,11 +24,6 @@ const DEFAULT_PROFILE = {
 
 const socialClasses =
   'w-11 h-11 rounded-control border border-border bg-surface text-muted hover:text-text hover:border-border-strong transition-colors duration-[var(--duration-fast)] flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-ring';
-
-// Corner ticks give the mark panel a drafting / spec-sheet feel without art.
-const Tick = ({ className }) => (
-  <span aria-hidden="true" className={`absolute w-3 h-3 border-border-strong ${className}`} />
-);
 
 const Hero = ({ profile = DEFAULT_PROFILE }) => {
   const reduceMotion = useReducedMotion();
@@ -47,7 +42,7 @@ const Hero = ({ profile = DEFAULT_PROFILE }) => {
             {availability && (
               <motion.p
                 variants={fadeInUp}
-                className="inline-flex items-center gap-2.5 font-mono text-meta tracking-wide text-muted"
+                className="inline-flex items-center gap-2.5 font-sans text-meta text-muted"
               >
                 <span aria-hidden="true" className="w-2 h-2 rounded-full bg-accent" />
                 {availability}
@@ -64,7 +59,7 @@ const Hero = ({ profile = DEFAULT_PROFILE }) => {
             {title && (
               <motion.p
                 variants={fadeInUp}
-                className="font-mono text-meta tracking-[0.2em] text-accent-text uppercase"
+                className="font-serif italic font-normal text-heading text-accent-text"
               >
                 {title}
               </motion.p>
@@ -117,17 +112,12 @@ const Hero = ({ profile = DEFAULT_PROFILE }) => {
             </motion.div>
           </motion.div>
 
-          {/* Reactor panel: spec-frame with corner ticks */}
           <motion.div
             variants={fadeInUp}
             {...motionProps}
-            className="relative mx-auto w-full max-w-[22rem] aspect-square border border-border bg-surface rounded-card flex items-center justify-center"
+            className="relative mx-auto w-full max-w-[22rem] aspect-square flex items-center justify-center"
           >
-            <Tick className="-top-px -left-px border-t-2 border-l-2" />
-            <Tick className="-top-px -right-px border-t-2 border-r-2" />
-            <Tick className="-bottom-px -left-px border-b-2 border-l-2" />
-            <Tick className="-bottom-px -right-px border-b-2 border-r-2" />
-            <ArcReactor className="w-4/5 h-4/5" />
+            <HeroCenterpiece className="w-full h-full" />
           </motion.div>
         </div>
 
@@ -140,11 +130,8 @@ const Hero = ({ profile = DEFAULT_PROFILE }) => {
           >
             {stats.map((stat, index) => (
               <div key={`${stat.label}-${index}`} className="border-b border-r border-border p-5 sm:p-6 min-w-0">
-                <dt className="font-mono text-meta tracking-wide text-muted">
-                  <span aria-hidden="true">{String(index + 1).padStart(2, '0')} / </span>
-                  {stat.label}
-                </dt>
-                <dd className="mt-2 text-heading font-bold tracking-tight text-text break-words">
+                <dt className="text-meta text-muted">{stat.label}</dt>
+                <dd className="mt-2 font-serif italic font-normal text-heading text-text break-words">
                   {stat.value}
                 </dd>
               </div>

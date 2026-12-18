@@ -24,13 +24,9 @@ const Contact = () => {
         <div className="grid lg:grid-cols-[1fr_16rem] gap-10 lg:gap-14 items-start">
           <div className="flex flex-col gap-10 min-w-0">
             <div className="flex flex-col gap-5 max-w-3xl">
-              <p aria-hidden="true" className="flex items-center gap-4 font-mono text-meta tracking-wide text-muted">
-                <span>06</span>
-                <span className="h-px w-16 bg-border-strong" />
-              </p>
               <h2 className="font-sans font-bold text-heading tracking-tight text-text">
                 {profile.contact.heading}{' '}
-                <span className="text-accent-text">{profile.contact.headingAccent}</span>
+                <span className="font-serif italic font-normal text-accent-text">{profile.contact.headingAccent}</span>
               </h2>
               <p className="text-lead text-muted">{profile.contact.description}</p>
             </div>
@@ -71,7 +67,7 @@ const Contact = () => {
                   <span className="text-body font-semibold text-text group-hover:text-accent-text transition-colors duration-[var(--duration-fast)]">
                     Resume
                   </span>
-                  <span className="font-mono text-meta text-muted">PDF, opens in a new tab</span>
+                  <span className="text-meta text-muted">PDF, opens in a new tab</span>
                 </span>
                 <ExternalLink aria-hidden="true" className="w-4 h-4 text-muted group-hover:text-accent-text shrink-0" />
               </span>
@@ -81,7 +77,7 @@ const Contact = () => {
 
         {(socialData.github || socialData.linkedin || socialData.leetcode || socialData.email) && (
           <div className="border-t border-border pt-8 flex flex-col gap-5">
-            <p className="font-mono text-meta tracking-wide text-muted">Or connect via social platforms</p>
+            <p className="text-meta text-muted">Or connect via social platforms</p>
             <ul className="flex flex-wrap items-center gap-3 list-none">
               {socialData.github && <li><SocialLink platform="github" href={socialData.github} label="GitHub" /></li>}
               {socialData.linkedin && <li><SocialLink platform="linkedin" href={socialData.linkedin} label="LinkedIn" /></li>}

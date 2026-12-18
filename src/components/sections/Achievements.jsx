@@ -18,8 +18,8 @@ const Achievements = () => {
   return (
     <Section>
       <SectionHeader
-        number="05"
         title="Achievements"
+        accent="& recognition"
         description="Publications, hackathons, awards, and competitive programming."
       />
 
@@ -28,7 +28,7 @@ const Achievements = () => {
         {...reveal}
         className="flex flex-wrap gap-6 list-none"
       >
-        {achievements.map((item, index) => {
+        {achievements.map((item) => {
           const IconComponent = typeIconMap[item.type] || Medal;
           return (
             <motion.li
@@ -36,15 +36,12 @@ const Achievements = () => {
               variants={fadeInUp}
               className="grow basis-full sm:basis-[calc(50%-0.75rem)] lg:basis-[calc(33.333%-1rem)] flex flex-col gap-4 rounded-card border border-border bg-surface p-6 transition-colors duration-[var(--duration-base)] hover:border-border-strong"
             >
-              <div className="flex items-center justify-between gap-3 font-mono text-meta tracking-wide text-muted">
-                <span>
-                  <span aria-hidden="true">{String(index + 1).padStart(2, '0')} / </span>
-                  <span className="capitalize">{item.type}</span>
-                </span>
+              <div className="flex items-center justify-between gap-3 font-sans text-meta text-muted">
+                <span className="capitalize">{item.type}</span>
                 <IconComponent aria-hidden="true" className="w-5 h-5 text-accent-text shrink-0" />
               </div>
               <h3 className="text-lead font-bold text-text">{item.title}</h3>
-              <p className="font-mono text-meta tracking-wide text-accent-text">
+              <p className="text-meta text-accent-text">
                 {item.issuer}
                 {item.year ? <span className="whitespace-nowrap">{` · ${item.year}`}</span> : ''}
               </p>

@@ -17,8 +17,8 @@ const ProjectGrid = ({ category = null }) => {
       className={`grid grid-cols-1 ${filteredProjects.length === 3 ? '' : 'md:grid-cols-2'} lg:grid-cols-3 gap-6 items-stretch w-full`}
     >
       {filteredProjects.length > 0 ? (
-        filteredProjects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} index={index} />
+        filteredProjects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
         ))
       ) : (
         <div className="col-span-full py-16 text-center text-muted">

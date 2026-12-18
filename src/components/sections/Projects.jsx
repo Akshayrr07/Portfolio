@@ -5,8 +5,8 @@ const Projects = () => {
   return (
     <Section>
       <SectionHeader
-        number="03"
-        title="Featured Projects"
+        title="Featured"
+        accent="projects"
         description="Selected AI/ML and full-stack projects."
       />
       <ProjectGrid />

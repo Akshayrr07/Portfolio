@@ -18,7 +18,7 @@ const Education = () => {
             variants={fadeInUp}
             className="grid md:grid-cols-[11rem_1fr] gap-x-8 gap-y-2 border-b border-border py-6"
           >
-            <div className="font-mono text-meta tracking-wide text-muted flex flex-col gap-1.5">
+            <div className="text-meta text-muted flex flex-col gap-1.5">
               {item.dateRange && <p className="text-text">{item.dateRange}</p>}
               {item.location && <p>{item.location}</p>}
             </div>

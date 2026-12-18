@@ -9,7 +9,7 @@ import profile from '../../assets/data/profile.json';
 // Brand text comes from profile.json; pass `brand` to override.
 const DEFAULT_BRAND = {
   name: profile.name.toUpperCase(),
-  role: profile.headline.toUpperCase(),
+  role: profile.headline,
 };
 
 const MOBILE_MENU_TRANSITION_DURATION = 200;
@@ -173,7 +173,7 @@ const Navbar = ({ brand = DEFAULT_BRAND }) => {
                 {brand.name}
               </span>
               {brand.role && (
-                <span className="hidden sm:block font-mono text-meta tracking-[0.14em] text-muted uppercase leading-none mt-1">
+                <span className="hidden sm:block text-meta text-muted leading-none mt-1">
                   {brand.role}
                 </span>
               )}

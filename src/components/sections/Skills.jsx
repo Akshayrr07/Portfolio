@@ -60,31 +60,28 @@ const Skills = () => {
   return (
     <Section>
       <SectionHeader
-        number="04"
-        title="Skills & Expertise"
+        title="Skills &"
+        accent="expertise"
         description="Technologies I have used, grouped by area."
       />
 
-      <motion.div variants={staggerContainer} {...reveal} className="flex flex-col gap-12 sm:gap-16">
-        {skillsData.groups.map((group, groupIndex) => (
+      <motion.div variants={staggerContainer} {...reveal} className="border-t border-border">
+        {skillsData.groups.map((group) => (
           <motion.div
             key={group.name}
             variants={fadeInUp}
-            className="grid lg:grid-cols-[14rem_1fr] gap-x-10 gap-y-5"
+            className="grid lg:grid-cols-[14rem_1fr] gap-x-10 gap-y-4 border-b border-border py-8"
           >
-            <h3 className="font-mono text-meta tracking-wide text-muted">
-              <span aria-hidden="true">{String.fromCharCode(65 + groupIndex)} / </span>
-              {group.name}
-            </h3>
+            <h3 className="font-serif italic font-normal text-lead text-text">{group.name}</h3>
 
-            <ul className="flex flex-wrap gap-px bg-border border border-border rounded-card overflow-hidden list-none">
+            <ul className="grid sm:grid-cols-2 gap-x-10 gap-y-5 list-none">
               {group.items.map((skill) => {
                 const IconComp = skillIconMap[skill.name];
                 return (
-                  <li key={skill.name} className="grow basis-full sm:basis-[calc(50%-1px)] xl:basis-[calc(33.333%-1px)] bg-surface p-5 flex flex-col gap-2 min-w-0">
+                  <li key={skill.name} className="flex flex-col gap-1 min-w-0">
                     <div className="flex items-center gap-3 min-w-0">
                       {IconComp && (
-                        <IconComp aria-hidden="true" className="w-5 h-5 text-accent-text shrink-0" />
+                        <IconComp aria-hidden="true" className="w-4 h-4 text-accent-text shrink-0" />
                       )}
                       <span className="font-semibold text-text text-body break-words min-w-0">{skill.name}</span>
                     </div>

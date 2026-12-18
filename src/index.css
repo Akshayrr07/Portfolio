@@ -7,24 +7,24 @@
    Text-bearing pairs are checked by scripts/check-theme-contrast.mjs. */
 @theme static {
   /* Surfaces and text */
-  --color-bg: #f5f5f5;
-  --color-surface: #ffffff;
-  --color-surface-2: #ececec;
-  --color-text: #111111;
-  --color-muted: #525252;
-  --color-border: #d4d4d4;
-  --color-border-strong: #8a8a8a;
+  --color-bg: #FAF9F7;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F1F0EC;
+  --color-text: #142534;
+  --color-muted: #4B5A68;
+  --color-border: #D9D6D0;
+  --color-border-strong: #8A8A8A;
 
-  /* Primary action: neutral solid, so the accent stays the single highlight */
-  --color-primary: #111111;
-  --color-primary-ink: #f5f5f5;
+  /* Primary action: ink solid, so the accent stays the single highlight */
+  --color-primary: #142534;
+  --color-primary-ink: #FAF9F7;
 
-  /* One accent. #25D366 is the brand fill; accent-text is the readable form
-     for text and thin strokes, accent-ink sits on top of an accent fill. */
-  --color-accent: #25D366;
-  --color-accent-text: #0B6E36;
-  --color-accent-ink: #0b0b0b;
-  --color-ring: #0B6E36;
+  /* One accent (editorial cobalt). accent-text is the readable form for text
+     and thin strokes, accent-ink sits on top of an accent fill. */
+  --color-accent: #1D4ED8;
+  --color-accent-text: #1D4ED8;
+  --color-accent-ink: #FFFFFF;
+  --color-ring: #1D4ED8;
 
   /* Legacy names still used by older sections */
   --color-dark-bg: #0b0b0b;
@@ -42,6 +42,8 @@
   --text-display: clamp(2.75rem, 1.5rem + 5vw, 5.25rem);
   --text-display--line-height: 1;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
 
   /* Spacing, on a 4px base (use as var(--space-*) or via arbitrary values) */
   --space-1: 0.25rem;
@@ -74,17 +76,19 @@
 }
 
 .dark {
-  --color-bg: #0b0b0b;
-  --color-surface: #141414;
-  --color-surface-2: #1c1c1c;
-  --color-text: #f5f5f5;
-  --color-muted: #a3a3a3;
-  --color-border: #2a2a2a;
+  --color-bg: #0B1120;
+  --color-surface: #111A2E;
+  --color-surface-2: #1A2540;
+  --color-text: #E2E8F0;
+  --color-muted: #94A3B8;
+  --color-border: #26324A;
   --color-border-strong: #666666;
-  --color-primary: #f5f5f5;
-  --color-primary-ink: #0b0b0b;
-  --color-accent-text: #25D366;
-  --color-ring: #25D366;
+  --color-primary: #E2E8F0;
+  --color-primary-ink: #0B1120;
+  --color-accent: #7AA2FF;
+  --color-accent-text: #7AA2FF;
+  --color-accent-ink: #0B1120;
+  --color-ring: #7AA2FF;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -115,7 +119,7 @@
   }
 
   body {
-    font-family: 'League Spartan', sans-serif;
+    font-family: var(--font-sans);
     background-color: var(--color-bg);
     color: var(--color-text);
     transition: background-color 0.4s ease, color 0.4s ease;
