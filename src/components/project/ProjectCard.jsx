@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { fadeInUp } from '../../animations/variants.jsx';
 import { informativeStatus, isLink, isRedundantHighlight, normalizeHighlight } from './projectFields';
 
-// Project card (metrics-first, with a metadata strip).
+// Project card (outcome-first, with a metadata strip).
 //
 // Reads today's projects.json shape (title, description, category, status,
 // techStack, github, liveDemo, image) plus the planned optional fields
@@ -14,7 +14,7 @@ import { informativeStatus, isLink, isRedundantHighlight, normalizeHighlight } f
 // only shown when the data supplies them: highlights as { value, label } objects,
 // or an outcome that is not flagged unverified.
 
-const ProjectCard = ({ project, index }) => {
+const ProjectCard = ({ project }) => {
   const stack = project.stack ?? project.techStack ?? [];
   const github = [project.links?.github, project.github].find(isLink);
   const demo = [project.links?.demo, project.liveDemo].find(isLink);
@@ -55,15 +55,7 @@ const ProjectCard = ({ project, index }) => {
       )}
 
       <div className="flex flex-col flex-1 gap-5 p-6 sm:p-7">
-        {/* Header: index + category */}
-        <div className="flex items-center justify-between gap-3 font-mono text-meta tracking-wide text-muted">
-          <span>
-            {typeof index === 'number' && (
-              <span aria-hidden="true">{String(index + 1).padStart(2, '0')} / </span>
-            )}
-            {project.category || 'Project'}
-          </span>
-        </div>
+        <p className="text-meta text-muted">{project.category || 'Project'}</p>
 
         {/* Title is the single stretched link to the detail page */}
         <h3 className="text-lead font-bold tracking-tight text-text">
@@ -89,7 +81,7 @@ const ProjectCard = ({ project, index }) => {
         )}
 
         {outcome && (
-          <p className="border-l-2 border-accent-text pl-3 text-body text-text">{outcome}</p>
+          <p className="font-serif italic font-normal text-lead text-text">{outcome}</p>
         )}
 
         {project.description && (

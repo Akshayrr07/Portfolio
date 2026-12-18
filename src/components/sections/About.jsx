@@ -14,7 +14,7 @@ const About = () => {
 
   return (
     <Section>
-      <SectionHeader number="01" title="About Me" />
+      <SectionHeader title="About" accent="me" />
 
       <motion.div
         variants={staggerContainer}
@@ -54,15 +54,12 @@ const About = () => {
           variants={fadeInUp}
           className={`${profile.photo ? 'lg:col-span-12' : 'lg:col-span-5'} flex flex-col gap-5`}
         >
-          <h3 className="font-mono text-meta tracking-wide text-muted">Quick Highlights</h3>
+          <h3 className="font-serif italic font-normal text-lead text-text">Quick highlights</h3>
           <ul className="border-t border-border list-none sm:grid sm:grid-cols-2 sm:gap-x-10">
             {highlights.map((item, index) => {
               const IconComp = item.icon;
               return (
                 <li key={index} className="flex items-center gap-4 border-b border-border py-4 min-w-0">
-                  <span aria-hidden="true" className="font-mono text-meta text-muted w-6 shrink-0">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
                   <span className="w-10 h-10 rounded-control border border-border bg-surface flex items-center justify-center text-accent-text shrink-0">
                     <IconComp aria-hidden="true" className="w-5 h-5" />
                   </span>

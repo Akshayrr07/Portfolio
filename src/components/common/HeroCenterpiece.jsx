@@ -1,9 +1,9 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
-import ArcReactorStatic from './ArcReactorStatic';
+import HeroCenterpieceStatic from './HeroCenterpieceStatic';
 import ErrorBoundary from './ErrorBoundary';
 
 // Lazy 3D chunk: three.js is only fetched when 3D is allowed and the browser is idle.
-const ArcReactor3D = lazy(() => import('./ArcReactor3D'));
+const HeroCenterpiece3D = lazy(() => import('./HeroCenterpiece3D'));
 
 // 3D is skipped (static SVG stays) for reduced motion, no WebGL, narrow or
 // low-power devices and data-saver. Evaluated once on the client.
@@ -34,10 +34,10 @@ const whenIdle = (cb) => {
   return () => window.clearTimeout(id);
 };
 
-const ArcReactor = ({ className = '' }) => {
+const HeroCenterpiece = ({ className = '' }) => {
   const [allowed] = useState(canUse3D);
   const [idle, setIdle] = useState(false);
-  const staticMark = <ArcReactorStatic className={className} />;
+  const staticMark = <HeroCenterpieceStatic className={className} />;
 
   useEffect(() => {
     if (!allowed) return undefined;
@@ -50,10 +50,10 @@ const ArcReactor = ({ className = '' }) => {
     <ErrorBoundary fallback={staticMark}>
       <Suspense fallback={staticMark}>
         {/* The static SVG is the loading fallback; the 3D canvas fills the panel once ready */}
-        <ArcReactor3D />
+        <HeroCenterpiece3D />
       </Suspense>
     </ErrorBoundary>
   );
 };
 
-export default ArcReactor;
+export default HeroCenterpiece;

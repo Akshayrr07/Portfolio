@@ -83,3 +83,26 @@ test('project detail is a case-study template that hides absent fields', async (
   assert.match(source, /<h1\b/);
   assert.match(source, /aria-label="On this page"/);
 });
+
+test('editorial type: no index-number prefixes, no ArcReactor, serif italic emphasis', async () => {
+  const { readdir } = await import('node:fs/promises');
+  const files = (dir) => readdir(new URL(dir, import.meta.url), { recursive: true });
+  for (const f of await files('../src')) {
+    if (!/\.jsx?$/.test(f)) continue;
+    assert.doesNotMatch(await readSource(`../src/${f}`), /ArcReactor/, `${f} references ArcReactor`);
+  }
+
+  const header = await readSource('../src/components/common/Section.jsx');
+  const hero = await readSource('../src/components/sections/Hero.jsx');
+  assert.doesNotMatch(header, /number\b/, 'SectionHeader has no number prop');
+  assert.doesNotMatch(hero, /padStart/, 'Hero stats have no index prefix');
+  assert.doesNotMatch(hero, /\d{2} \//);
+  assert.match(header, /font-serif italic font-normal/);
+  assert.match(hero, /font-serif italic font-normal/);
+
+  for (const file of SECTION_FILES.filter((f) => /sections\//.test(f))) {
+    const source = await readSource(file);
+    assert.doesNotMatch(source, /number="\d|padStart\(2/, `${file} has an index prefix`);
+    assert.doesNotMatch(source, /String\.fromCharCode\(65/, `${file} has a letter prefix`);
+  }
+});
